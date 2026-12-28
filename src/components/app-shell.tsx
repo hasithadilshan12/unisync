@@ -118,8 +118,8 @@ function isActive(pathname: string, href: string): boolean {
 
 function Brand({ compact = false }: { compact?: boolean }) {
   return (
-    <Link href="/dashboard" className="flex items-center gap-2.5 rounded-xl px-2 py-1.5">
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-md shadow-indigo-600/25">
+    <Link href="/dashboard" className="group flex items-center gap-2.5 rounded-xl px-2 py-1.5">
+      <span className="flex size-9.5 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-indigo-500 via-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-600/25 ring-1 ring-white/20 ring-inset transition-transform duration-200 group-hover:scale-105">
         <GraduationCap className="size-5" aria-hidden />
       </span>
       {!compact ? (
@@ -148,11 +148,11 @@ function NavList({
   unread: number;
 }) {
   return (
-    <nav className="space-y-5" aria-label="Main navigation">
+    <nav className="space-y-6" aria-label="Main navigation">
       {groups.map((group, index) => (
         <div key={group.title ?? `group-${index}`}>
           {group.title ? (
-            <p className="mb-1.5 px-3 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+            <p className="mb-2 px-3 text-[10px] font-semibold tracking-[0.14em] text-slate-400 uppercase">
               {group.title}
             </p>
           ) : null}
@@ -168,22 +168,27 @@ function NavList({
                     onClick={onNavigate}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "group flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition-colors",
+                      "group flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition-all duration-150",
                       active
-                        ? "bg-indigo-50 text-indigo-700 ring-1 ring-indigo-100"
-                        : "text-slate-600 hover:bg-slate-100 hover:text-slate-900",
+                        ? "bg-linear-to-r from-indigo-600 to-violet-600 text-white shadow-sm shadow-indigo-600/25"
+                        : "text-slate-600 hover:bg-slate-100/80 hover:text-slate-900",
                     )}
                   >
                     <Icon
                       className={cn(
-                        "size-4.5 shrink-0",
-                        active ? "text-indigo-600" : "text-slate-400 group-hover:text-slate-600",
+                        "size-4.5 shrink-0 transition-colors",
+                        active ? "text-white/90" : "text-slate-400 group-hover:text-slate-600",
                       )}
                       aria-hidden
                     />
                     <span className="min-w-0 flex-1 truncate">{item.label}</span>
                     {showUnread ? (
-                      <span className="rounded-full bg-rose-500 px-1.5 py-0.5 text-[10px] leading-none font-semibold text-white tabular-nums">
+                      <span
+                        className={cn(
+                          "rounded-full px-1.5 py-0.5 text-[10px] leading-none font-semibold tabular-nums",
+                          active ? "bg-white/25 text-white" : "bg-rose-500 text-white",
+                        )}
+                      >
                         {unread > 99 ? "99+" : unread}
                       </span>
                     ) : null}
@@ -252,10 +257,10 @@ export function AppShell({ user, children }: { user: ShellUser; children: ReactN
   }
 
   const userCard = (
-    <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-3">
+    <div className="rounded-2xl border border-slate-200/80 bg-white p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
       <div className="flex items-center gap-2.5">
         <span
-          className="flex size-9 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-xs font-semibold text-white"
+          className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-indigo-500 to-violet-600 text-xs font-semibold text-white shadow-sm shadow-indigo-600/25"
           aria-hidden
         >
           {initials}
@@ -272,7 +277,7 @@ export function AppShell({ user, children }: { user: ShellUser; children: ReactN
         type="button"
         onClick={logout}
         disabled={loggingOut}
-        className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 disabled:opacity-60"
+        className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 disabled:opacity-60"
       >
         <LogOut className="size-3.5" aria-hidden />
         {loggingOut ? "Signing out…" : "Sign out"}
@@ -281,7 +286,7 @@ export function AppShell({ user, children }: { user: ShellUser; children: ReactN
   );
 
   return (
-    <div className="min-h-dvh bg-slate-50">
+    <div className="min-h-dvh">
       <a
         href="#main-content"
         className="sr-only z-[120] rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
@@ -290,14 +295,14 @@ export function AppShell({ user, children }: { user: ShellUser; children: ReactN
       </a>
 
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-slate-200 bg-white lg:flex">
-        <div className="border-b border-slate-100 px-3 py-3.5">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[264px] flex-col border-r border-slate-200/70 bg-linear-to-b from-white via-white to-slate-50/90 backdrop-blur-xl lg:flex">
+        <div className="border-b border-slate-100/80 px-3 py-3.5">
           <Brand />
         </div>
-        <div className="thin-scroll flex-1 overflow-y-auto px-3 py-4">
+        <div className="thin-scroll flex-1 overflow-y-auto px-3 py-5">
           <NavList groups={groups} pathname={pathname} unread={unread} />
         </div>
-        <div className="border-t border-slate-100 p-3">{userCard}</div>
+        <div className="border-t border-slate-100/80 p-3">{userCard}</div>
       </aside>
 
       {/* Mobile drawer */}
@@ -307,7 +312,7 @@ export function AppShell({ user, children }: { user: ShellUser; children: ReactN
             type="button"
             aria-label="Close navigation"
             onClick={() => setMobileOpen(false)}
-            className="animate-overlay-in absolute inset-0 cursor-default bg-slate-900/45"
+            className="animate-overlay-in absolute inset-0 cursor-default bg-slate-950/50 backdrop-blur-[2px]"
             tabIndex={-1}
           />
           <div
@@ -327,7 +332,7 @@ export function AppShell({ user, children }: { user: ShellUser; children: ReactN
                 <X className="size-5" aria-hidden />
               </button>
             </div>
-            <div className="thin-scroll flex-1 overflow-y-auto px-3 py-4">
+            <div className="thin-scroll flex-1 overflow-y-auto px-3 py-5">
               <NavList
                 groups={groups}
                 pathname={pathname}
@@ -341,31 +346,37 @@ export function AppShell({ user, children }: { user: ShellUser; children: ReactN
       ) : null}
 
       {/* Content column */}
-      <div className="flex min-h-dvh flex-col lg:pl-64">
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-slate-200 bg-white/90 px-4 backdrop-blur sm:px-6">
+      <div className="flex min-h-dvh flex-col lg:pl-[264px]">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-slate-200/70 bg-white/75 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
           <div className="flex items-center gap-2 lg:hidden">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="rounded-lg p-2 text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+              className="rounded-xl p-2 text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
               aria-label="Open navigation menu"
               aria-expanded={mobileOpen}
             >
               <Menu className="size-5" aria-hidden />
             </button>
-            <span className="text-base font-semibold tracking-tight text-slate-900">UniSync</span>
+            <span className="flex items-center gap-2 text-base font-semibold tracking-tight text-slate-900">
+              <span className="flex size-7 items-center justify-center rounded-lg bg-linear-to-br from-indigo-500 to-violet-600 text-white">
+                <GraduationCap className="size-4" aria-hidden />
+              </span>
+              UniSync
+            </span>
           </div>
 
           <div className="hidden min-w-0 lg:block">
-            <p className="truncate text-sm text-slate-500">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1.5 text-xs font-medium text-slate-600 shadow-[0_1px_2px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/80">
+              <span className="size-1.5 rounded-full bg-emerald-500" aria-hidden />
               {ROLE_LABELS[user.role] ?? user.role} workspace
-            </p>
+            </span>
           </div>
 
           <div className="flex items-center gap-1.5">
             <Link
               href="/notifications"
-              className="relative rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"
+              className="relative rounded-xl p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"
               aria-label={unread > 0 ? `Notifications, ${unread} unread` : "Notifications"}
             >
               <Bell className="size-5" aria-hidden />
@@ -377,9 +388,9 @@ export function AppShell({ user, children }: { user: ShellUser; children: ReactN
             </Link>
             <Link
               href="/profile"
-              className="hidden items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-slate-700 transition hover:bg-slate-100 sm:flex"
+              className="hidden items-center gap-2 rounded-xl px-2 py-1.5 text-sm text-slate-700 transition hover:bg-slate-100/80 sm:flex"
             >
-              <span className="flex size-7 items-center justify-center rounded-full bg-indigo-100 text-[11px] font-semibold text-indigo-700">
+              <span className="flex size-8 items-center justify-center rounded-xl bg-linear-to-br from-indigo-500 to-violet-600 text-[11px] font-semibold text-white shadow-sm shadow-indigo-600/20">
                 {initials}
               </span>
               <span className="max-w-36 truncate font-medium">{user.fullName}</span>
@@ -387,11 +398,11 @@ export function AppShell({ user, children }: { user: ShellUser; children: ReactN
           </div>
         </header>
 
-        <main id="main-content" className="flex-1 px-4 py-6 sm:px-6 lg:px-8">
+        <main id="main-content" className="flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
           <div className="mx-auto w-full max-w-7xl">{children}</div>
         </main>
 
-        <footer className="border-t border-slate-200/70 px-4 py-4 text-center text-xs text-slate-400 sm:px-6">
+        <footer className="border-t border-slate-200/60 px-4 py-4 text-center text-xs text-slate-400 sm:px-6">
           UniSync · Times in Asia/Colombo (UTC+05:30) · Need a hand? Check the demo walkthrough in the README.
         </footer>
       </div>

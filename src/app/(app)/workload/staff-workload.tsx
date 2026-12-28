@@ -315,9 +315,9 @@ export function StaffWorkload({ role }: { role: Exclude<Role, "STUDENT"> }) {
                 />
               </div>
 
-              <div className="grid gap-5 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
                 <SectionCard
-                  className="lg:col-span-2"
+                  className="min-w-0 lg:col-span-2"
                   title="Weekly effort and workload level"
                   description="Bars show total effort hours due that week; colour shows the worst student workload level in the week. Select a week to inspect it."
                 >

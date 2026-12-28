@@ -35,20 +35,24 @@ type ButtonSize = "sm" | "md" | "lg" | "icon";
 
 const variantClass: Record<ButtonVariant, string> = {
   primary:
-    "bg-indigo-600 text-white shadow-sm shadow-indigo-600/20 hover:bg-indigo-700 active:bg-indigo-800",
-  secondary: "bg-slate-100 text-slate-800 hover:bg-slate-200 active:bg-slate-300",
-  outline: "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 active:bg-slate-100",
+    "bg-linear-to-b from-indigo-500 to-indigo-600 text-white shadow-[0_1px_2px_rgba(15,23,42,0.1),0_8px_18px_-8px_rgba(79,70,229,0.65)] ring-1 ring-indigo-700/25 ring-inset hover:from-indigo-500 hover:to-indigo-700 active:from-indigo-600 active:to-indigo-700",
+  secondary:
+    "bg-slate-100 text-slate-800 ring-1 ring-slate-200 ring-inset hover:bg-slate-200/80 active:bg-slate-200",
+  outline:
+    "bg-white text-slate-700 shadow-[0_1px_2px_rgba(15,23,42,0.05)] ring-1 ring-slate-200 ring-inset hover:bg-slate-50 hover:text-slate-900 hover:ring-slate-300 active:bg-slate-100",
   ghost: "text-slate-600 hover:bg-slate-100 hover:text-slate-900",
-  danger: "bg-rose-600 text-white shadow-sm shadow-rose-600/20 hover:bg-rose-700 active:bg-rose-800",
-  "danger-soft": "bg-rose-50 text-rose-700 hover:bg-rose-100",
-  success: "bg-emerald-600 text-white shadow-sm shadow-emerald-600/20 hover:bg-emerald-700",
+  danger:
+    "bg-linear-to-b from-rose-500 to-rose-600 text-white shadow-[0_1px_2px_rgba(15,23,42,0.1),0_8px_18px_-8px_rgba(225,29,72,0.6)] ring-1 ring-rose-700/25 ring-inset hover:to-rose-700 active:to-rose-700",
+  "danger-soft": "bg-rose-50 text-rose-700 ring-1 ring-rose-100 ring-inset hover:bg-rose-100",
+  success:
+    "bg-linear-to-b from-emerald-500 to-emerald-600 text-white shadow-[0_1px_2px_rgba(15,23,42,0.1),0_8px_18px_-8px_rgba(5,150,105,0.6)] ring-1 ring-emerald-700/25 ring-inset hover:to-emerald-700 active:to-emerald-700",
 };
 
 const sizeClass: Record<ButtonSize, string> = {
-  sm: "h-8 gap-1.5 rounded-lg px-2.5 text-xs",
-  md: "h-9.5 gap-2 rounded-lg px-3.5 text-sm",
+  sm: "h-8 gap-1.5 rounded-lg px-3 text-xs",
+  md: "h-9.5 gap-2 rounded-xl px-3.5 text-sm",
   lg: "h-11 gap-2 rounded-xl px-5 text-sm",
-  icon: "size-9 rounded-lg",
+  icon: "size-9 rounded-xl",
 };
 
 export function buttonClass(
@@ -57,7 +61,7 @@ export function buttonClass(
   className?: string,
 ) {
   return cn(
-    "inline-flex shrink-0 items-center justify-center font-medium transition-colors select-none disabled:pointer-events-none disabled:opacity-55",
+    "inline-flex shrink-0 items-center justify-center font-medium transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 select-none active:translate-y-px disabled:pointer-events-none disabled:opacity-55 disabled:active:translate-y-0",
     variantClass[variant],
     sizeClass[size],
     className,
@@ -102,7 +106,10 @@ export function Card({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn("rounded-2xl border border-slate-200 bg-white shadow-sm shadow-slate-900/[0.03]", className)}
+      className={cn(
+        "rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_32px_-20px_rgba(15,23,42,0.22)]",
+        className,
+      )}
       {...rest}
     >
       {children}
@@ -126,11 +133,11 @@ export function SectionCard({
   bodyClassName?: string;
 }) {
   return (
-    <Card className={className}>
+    <Card className={cn("min-w-0", className)}>
       {(title || actions) && (
         <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 px-5 py-4">
           <div className="min-w-0">
-            {title ? <h2 className="text-base font-semibold text-slate-900">{title}</h2> : null}
+            {title ? <h2 className="text-[15px] font-semibold tracking-tight text-slate-900">{title}</h2> : null}
             {description ? <p className="mt-0.5 text-sm text-slate-500">{description}</p> : null}
           </div>
           {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
@@ -163,7 +170,7 @@ const badgeTone: Record<BadgeTone, string> = {
   rose: "bg-rose-50 text-rose-700 ring-rose-200",
   sky: "bg-sky-50 text-sky-700 ring-sky-200",
   violet: "bg-violet-50 text-violet-700 ring-violet-200",
-  outline: "bg-white text-slate-600 ring-slate-300",
+  outline: "bg-white text-slate-600 ring-slate-200",
 };
 
 export function Badge({
@@ -180,7 +187,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap ring-1 ring-inset",
+        "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap ring-1 ring-inset",
         badgeTone[tone],
         className,
       )}
@@ -265,7 +272,7 @@ export function ReportStatusBadge({ status }: { status: string }) {
 // ---------------------------------------------------------------------------
 
 const controlClass =
-  "w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 shadow-xs transition placeholder:text-slate-400 hover:border-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/25 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500 aria-[invalid=true]:border-rose-400 aria-[invalid=true]:ring-rose-500/20";
+  "w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-[border-color,box-shadow,background-color] duration-150 placeholder:text-slate-400 hover:border-slate-300 focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/15 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500 aria-[invalid=true]:border-rose-400 aria-[invalid=true]:ring-4 aria-[invalid=true]:ring-rose-500/15";
 
 export function Input({ className, ...rest }: InputHTMLAttributes<HTMLInputElement>) {
   return <input className={cn(controlClass, "h-9.5", className)} {...rest} />;
@@ -281,7 +288,7 @@ export function Select({
   ...rest
 }: SelectHTMLAttributes<HTMLSelectElement>) {
   return (
-    <select className={cn(controlClass, "h-9.5 appearance-none bg-no-repeat pr-8", className)} {...rest}>
+    <select className={cn(controlClass, "select-chevron h-9.5 appearance-none pr-9", className)} {...rest}>
       {children}
     </select>
   );
@@ -437,9 +444,9 @@ export function Modal({
           aria-labelledby={titleId}
           className="animate-drawer-in relative flex h-full w-full max-w-xl flex-col bg-white shadow-2xl"
         >
-          <div className="flex items-start justify-between gap-3 border-b border-slate-200 px-5 py-4">
+          <div className="flex items-start justify-between gap-3 border-b border-slate-100 px-5 py-4">
             <div className="min-w-0">
-              <h2 id={titleId} className="text-lg font-semibold text-slate-900">
+              <h2 id={titleId} className="text-lg font-semibold tracking-tight text-slate-900">
                 {title}
               </h2>
               {description ? <div className="mt-0.5 text-sm text-slate-500">{description}</div> : null}
@@ -470,7 +477,7 @@ export function Modal({
         type="button"
         aria-label="Close dialog"
         onClick={() => !busy && onClose()}
-        className="animate-overlay-in fixed inset-0 cursor-default bg-slate-900/45 backdrop-blur-[1px]"
+        className="animate-overlay-in fixed inset-0 cursor-default bg-slate-950/50 backdrop-blur-[2px]"
         tabIndex={-1}
       />
       <div
@@ -478,13 +485,13 @@ export function Modal({
         aria-modal="true"
         aria-labelledby={titleId}
         className={cn(
-          "animate-pop-in relative my-auto flex max-h-[calc(100dvh-2rem)] w-full flex-col rounded-2xl bg-white shadow-2xl",
+          "animate-pop-in relative my-auto flex max-h-[calc(100dvh-2rem)] w-full flex-col rounded-3xl bg-white shadow-[0_24px_70px_-20px_rgba(15,23,42,0.45)] ring-1 ring-slate-900/5",
           widths[size],
         )}
       >
-        <div className="flex items-start justify-between gap-3 border-b border-slate-100 px-5 py-4">
+        <div className="flex items-start justify-between gap-3 border-b border-slate-100 px-5 py-4 sm:px-6">
           <div className="min-w-0">
-            <h2 id={titleId} className="text-lg font-semibold text-slate-900">
+            <h2 id={titleId} className="text-lg font-semibold tracking-tight text-slate-900">
               {title}
             </h2>
             {description ? <div className="mt-0.5 text-sm text-slate-500">{description}</div> : null}
@@ -498,9 +505,9 @@ export function Modal({
             <X className="size-5" aria-hidden />
           </button>
         </div>
-        <div className="thin-scroll flex-1 overflow-y-auto px-5 py-4">{children}</div>
+        <div className="thin-scroll flex-1 overflow-y-auto px-5 py-4 sm:px-6">{children}</div>
         {footer ? (
-          <div className="flex flex-wrap items-center justify-end gap-2 rounded-b-2xl border-t border-slate-100 bg-slate-50/80 px-5 py-3.5">
+          <div className="flex flex-wrap items-center justify-end gap-2 rounded-b-3xl border-t border-slate-100 bg-slate-50/80 px-5 py-3.5 sm:px-6">
             {footer}
           </div>
         ) : null}
@@ -619,14 +626,14 @@ export function EmptyState({
   className?: string;
 }) {
   return (
-    <div className={cn("flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 bg-slate-50/60 px-5 py-10 text-center", className)}>
+    <div className={cn("flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-slate-200 bg-linear-to-b from-slate-50/80 to-white px-6 py-12 text-center", className)}>
       {Icon ? (
-        <span className="flex size-11 items-center justify-center rounded-full bg-white text-slate-400 shadow-sm ring-1 ring-slate-200">
-          <Icon className="size-5" aria-hidden />
+        <span className="flex size-12 items-center justify-center rounded-2xl bg-white text-indigo-500 shadow-sm ring-1 ring-slate-200/80">
+          <Icon className="size-5.5" aria-hidden />
         </span>
       ) : null}
-      <p className="text-sm font-semibold text-slate-800">{title}</p>
-      {description ? <p className="max-w-md text-sm text-slate-500">{description}</p> : null}
+      <p className="mt-1 text-sm font-semibold text-slate-800">{title}</p>
+      {description ? <p className="max-w-md text-sm leading-relaxed text-slate-500">{description}</p> : null}
       {action ? <div className="mt-2">{action}</div> : null}
     </div>
   );
@@ -653,7 +660,7 @@ export function Alert({
   }[tone];
   const Icon = meta.Icon;
   return (
-    <div className={cn("flex items-start gap-3 rounded-xl border px-3.5 py-3 text-sm", meta.wrap, className)} role={tone === "danger" ? "alert" : undefined}>
+    <div className={cn("flex items-start gap-3 rounded-2xl border px-3.5 py-3 text-sm shadow-[0_1px_2px_rgba(15,23,42,0.03)]", meta.wrap, className)} role={tone === "danger" ? "alert" : undefined}>
       <Icon className={cn("mt-0.5 size-4.5 shrink-0", meta.iconClass)} aria-hidden />
       <div className="min-w-0 flex-1">
         {title ? <p className="font-semibold">{title}</p> : null}
@@ -680,16 +687,16 @@ export function PageHeader({
   return (
     <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
       <div className="min-w-0">
-        {eyebrow ? <div className="mb-1.5">{eyebrow}</div> : null}
-        <div className="flex items-center gap-2.5">
+        {eyebrow ? <div className="mb-2">{eyebrow}</div> : null}
+        <div className="flex items-center gap-3">
           {Icon ? (
-            <span className="flex size-9 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 ring-1 ring-indigo-100">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-indigo-500 to-violet-600 text-white shadow-md shadow-indigo-500/25">
               <Icon className="size-5" aria-hidden />
             </span>
           ) : null}
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">{title}</h1>
+          <h1 className="text-[1.6rem] leading-tight font-semibold tracking-tight text-slate-900 sm:text-[1.75rem]">{title}</h1>
         </div>
-        {description ? <p className="mt-1.5 max-w-3xl text-sm text-slate-500">{description}</p> : null}
+        {description ? <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-500">{description}</p> : null}
       </div>
       {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
     </div>
@@ -712,25 +719,25 @@ export function StatCard({
   className?: string;
 }) {
   const tones: Record<string, string> = {
-    indigo: "bg-indigo-50 text-indigo-600",
-    emerald: "bg-emerald-50 text-emerald-600",
-    amber: "bg-amber-50 text-amber-600",
-    rose: "bg-rose-50 text-rose-600",
-    slate: "bg-slate-100 text-slate-600",
-    sky: "bg-sky-50 text-sky-600",
-    violet: "bg-violet-50 text-violet-600",
+    indigo: "bg-indigo-50 text-indigo-600 ring-indigo-100",
+    emerald: "bg-emerald-50 text-emerald-600 ring-emerald-100",
+    amber: "bg-amber-50 text-amber-600 ring-amber-100",
+    rose: "bg-rose-50 text-rose-600 ring-rose-100",
+    slate: "bg-slate-100 text-slate-600 ring-slate-200",
+    sky: "bg-sky-50 text-sky-600 ring-sky-100",
+    violet: "bg-violet-50 text-violet-600 ring-violet-100",
   };
   return (
-    <Card className={cn("p-4", className)}>
+    <Card className={cn("relative overflow-hidden p-5 transition-shadow duration-200 hover:shadow-[0_2px_4px_rgba(15,23,42,0.05),0_18px_40px_-20px_rgba(15,23,42,0.28)]", className)}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs font-medium tracking-wide text-slate-500 uppercase">{label}</p>
-          <p className="mt-1.5 text-2xl font-semibold tracking-tight text-slate-900 tabular-nums">{value}</p>
-          {hint ? <p className="mt-1 text-xs text-slate-500">{hint}</p> : null}
+          <p className="text-[11px] font-semibold tracking-[0.08em] text-slate-500 uppercase">{label}</p>
+          <p className="mt-2 text-[1.7rem] leading-none font-semibold tracking-tight text-slate-900 tabular-nums">{value}</p>
+          {hint ? <p className="mt-2 text-xs leading-relaxed text-slate-500">{hint}</p> : null}
         </div>
         {Icon ? (
-          <span className={cn("flex size-9 shrink-0 items-center justify-center rounded-xl", tones[tone])}>
-            <Icon className="size-4.5" aria-hidden />
+          <span className={cn("flex size-10 shrink-0 items-center justify-center rounded-xl ring-1", tones[tone])}>
+            <Icon className="size-5" aria-hidden />
           </span>
         ) : null}
       </div>
@@ -756,7 +763,7 @@ export function Tabs({
   className?: string;
 }) {
   return (
-    <div className={cn("thin-scroll flex gap-1 overflow-x-auto rounded-xl bg-slate-100/80 p-1", className)} role="tablist">
+    <div className={cn("thin-scroll flex gap-1 overflow-x-auto rounded-xl bg-slate-100/80 p-1 ring-1 ring-slate-200/60 ring-inset", className)} role="tablist">
       {items.map((item) => {
         const active = item.key === value;
         return (
@@ -767,8 +774,8 @@ export function Tabs({
             aria-selected={active}
             onClick={() => onChange(item.key)}
             className={cn(
-              "inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors",
-              active ? "bg-white text-indigo-700 shadow-sm ring-1 ring-slate-200" : "text-slate-600 hover:bg-white/60 hover:text-slate-900",
+              "inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-all duration-150",
+              active ? "bg-white text-indigo-700 shadow-[0_1px_2px_rgba(15,23,42,0.06),0_4px_10px_-4px_rgba(15,23,42,0.12)] ring-1 ring-slate-200/70" : "text-slate-600 hover:bg-white/60 hover:text-slate-900",
             )}
           >
             {item.label}
@@ -836,5 +843,5 @@ export function Table({ children, className }: { children: ReactNode; className?
 }
 
 export const thClass =
-  "border-b border-slate-200 bg-slate-50/80 px-3.5 py-2.5 text-xs font-semibold tracking-wide whitespace-nowrap text-slate-500 uppercase first:rounded-tl-lg first:pl-4 last:rounded-tr-lg last:pr-4";
+  "border-b border-slate-200/80 bg-slate-50/70 px-3.5 py-2.5 text-[11px] font-semibold tracking-wider whitespace-nowrap text-slate-500 uppercase first:rounded-tl-lg first:pl-4 last:rounded-tr-lg last:pr-4";
 export const tdClass = "border-b border-slate-100 px-3.5 py-2.5 align-middle text-slate-700 first:pl-4 last:pr-4";

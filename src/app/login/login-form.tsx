@@ -98,8 +98,8 @@ export function LoginForm({ nextPath, expired }: { nextPath: string; expired: bo
       {/* Brand panel */}
       <aside className="relative hidden overflow-hidden bg-linear-to-br from-indigo-950 via-indigo-800 to-indigo-600 p-10 text-white lg:flex lg:w-[46%] lg:flex-col lg:justify-between xl:p-14">
         <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden />
-        <div className="pointer-events-none absolute -top-24 -right-24 size-96 rounded-full bg-indigo-400/20 blur-3xl" aria-hidden />
-        <div className="pointer-events-none absolute -bottom-32 -left-16 size-96 rounded-full bg-sky-400/15 blur-3xl" aria-hidden />
+        <div className="pointer-events-none absolute -top-24 -right-24 size-96 rounded-full bg-indigo-400/25 blur-3xl" aria-hidden />
+        <div className="pointer-events-none absolute -bottom-32 -left-16 size-96 rounded-full bg-sky-400/20 blur-3xl" aria-hidden />
 
         <div className="relative">
           <div className="flex items-center gap-3">
@@ -143,10 +143,11 @@ export function LoginForm({ nextPath, expired }: { nextPath: string; expired: bo
       </aside>
 
       {/* Sign-in panel */}
-      <main className="flex flex-1 items-center justify-center px-4 py-10 sm:px-8">
-        <div className="w-full max-w-md">
+      <main className="relative flex flex-1 items-center justify-center overflow-hidden px-4 py-10 sm:px-8">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-linear-to-b from-white/70 to-transparent" aria-hidden />
+        <div className="relative w-full max-w-md">
           <div className="mb-8 flex items-center gap-3 lg:hidden">
-            <span className="flex size-11 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-lg shadow-indigo-600/25">
+            <span className="flex size-11 items-center justify-center rounded-2xl bg-linear-to-br from-indigo-500 to-violet-600 text-white shadow-lg shadow-indigo-600/25">
               <GraduationCap className="size-6" aria-hidden />
             </span>
             <div>
@@ -226,7 +227,7 @@ export function LoginForm({ nextPath, expired }: { nextPath: string; expired: bo
             </Button>
           </form>
 
-          <div className="mt-8 rounded-2xl border border-slate-200 bg-white/70 p-4">
+          <div className="mt-8 rounded-2xl border border-slate-200/80 bg-white/80 p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_32px_-20px_rgba(15,23,42,0.22)] backdrop-blur">
             <div className="flex items-center gap-2">
               <Users className="size-4 text-indigo-600" aria-hidden />
               <p className="text-sm font-semibold text-slate-800">Demo accounts</p>
