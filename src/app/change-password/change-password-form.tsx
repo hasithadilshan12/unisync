@@ -75,7 +75,7 @@ export function ChangePasswordForm({
   }
 
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center bg-gradient-to-b from-indigo-50/70 via-slate-50 to-slate-100 px-4 py-10">
+    <div className="flex min-h-dvh flex-col items-center justify-center bg-linear-to-b from-indigo-50/70 via-slate-50 to-slate-100 px-4 py-10">
       <div className="w-full max-w-md">
         <div className="mb-6 flex items-center justify-center gap-3">
           <span className="flex size-11 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-lg shadow-indigo-600/25">

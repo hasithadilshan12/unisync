@@ -96,9 +96,10 @@ export function LoginForm({ nextPath, expired }: { nextPath: string; expired: bo
   return (
     <div className="flex min-h-dvh flex-col lg:flex-row">
       {/* Brand panel */}
-      <aside className="bg-grid relative hidden overflow-hidden bg-gradient-to-br from-indigo-950 via-indigo-800 to-indigo-600 p-10 text-white lg:flex lg:w-[46%] lg:flex-col lg:justify-between xl:p-14">
-        <div className="absolute -top-24 -right-24 size-96 rounded-full bg-indigo-400/20 blur-3xl" aria-hidden />
-        <div className="absolute -bottom-32 -left-16 size-96 rounded-full bg-sky-400/15 blur-3xl" aria-hidden />
+      <aside className="relative hidden overflow-hidden bg-linear-to-br from-indigo-950 via-indigo-800 to-indigo-600 p-10 text-white lg:flex lg:w-[46%] lg:flex-col lg:justify-between xl:p-14">
+        <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden />
+        <div className="pointer-events-none absolute -top-24 -right-24 size-96 rounded-full bg-indigo-400/20 blur-3xl" aria-hidden />
+        <div className="pointer-events-none absolute -bottom-32 -left-16 size-96 rounded-full bg-sky-400/15 blur-3xl" aria-hidden />
 
         <div className="relative">
           <div className="flex items-center gap-3">
