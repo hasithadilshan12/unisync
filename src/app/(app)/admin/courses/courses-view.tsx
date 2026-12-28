@@ -183,7 +183,7 @@ export function CoursesView() {
       {res.error && !data ? <ErrorState message={res.error.message} onRetry={res.reload} /> : null}
 
       {!data && res.loading ? (
-        <div className="space-y-2 rounded-2xl border border-slate-200 bg-white p-4">
+        <div className="space-y-2 rounded-2xl border border-slate-200 bg-surface p-4">
           {Array.from({ length: 5 }).map((_, i) => (
             <Skeleton key={i} className="h-12 w-full" />
           ))}
@@ -253,7 +253,7 @@ export function CoursesView() {
                 <tbody>
                   {courses.map((c) => (
                     <tr key={c.id}>
-                      <td className={`${tdClass} font-mono text-xs font-semibold whitespace-nowrap text-indigo-700`}>
+                      <td className={`${tdClass} font-mono text-xs font-semibold whitespace-nowrap text-accent`}>
                         {c.code}
                       </td>
                       <td className={`${tdClass} min-w-48 font-medium text-slate-900`}>{c.title}</td>
@@ -281,7 +281,7 @@ export function CoursesView() {
                             <Button
                               variant="ghost"
                               size="sm"
-                              className="text-rose-600 hover:bg-rose-50 hover:text-rose-700"
+                              className="text-danger hover:bg-danger-soft hover:text-danger"
                               onClick={() => setDeactivating(c)}
                             >
                               <PowerOff className="size-3.5" aria-hidden /> Deactivate

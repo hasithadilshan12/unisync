@@ -129,14 +129,14 @@ function FilePicker({
           <FileSpreadsheet className="size-4" aria-hidden /> Choose CSV file
         </Button>
         {fileName ? (
-          <span className="flex min-w-0 items-center gap-1.5 rounded-lg bg-indigo-50 px-2.5 py-1.5 text-xs font-medium text-indigo-800">
+          <span className="flex min-w-0 items-center gap-1.5 rounded-lg bg-accent-soft px-2.5 py-1.5 text-xs font-medium text-accent">
             <FileSpreadsheet className="size-3.5 shrink-0" aria-hidden />
             <span className="max-w-56 truncate">{fileName}</span>
             <button
               type="button"
               onClick={() => onPick(null)}
               disabled={disabled}
-              className="rounded-full p-0.5 text-indigo-500 hover:bg-indigo-100 hover:text-indigo-800 disabled:opacity-40"
+              className="rounded-full p-0.5 text-accent hover:bg-accent-soft-strong hover:text-accent disabled:opacity-40"
               aria-label="Remove chosen file"
             >
               <X className="size-3.5" aria-hidden />
@@ -161,10 +161,10 @@ function ResultStat({
   tone: "indigo" | "emerald" | "slate" | "rose";
 }) {
   const toneClass: Record<string, string> = {
-    indigo: "border-indigo-200 bg-indigo-50/60 text-indigo-800",
-    emerald: "border-emerald-200 bg-emerald-50/60 text-emerald-800",
+    indigo: "border-accent-line bg-accent-soft/60 text-accent",
+    emerald: "border-success-line bg-success-soft/60 text-success",
     slate: "border-slate-200 bg-slate-50 text-slate-700",
-    rose: "border-rose-200 bg-rose-50/60 text-rose-800",
+    rose: "border-danger-line bg-danger-soft/60 text-danger",
   };
   return (
     <div className={cn("rounded-xl border px-3 py-2.5", toneClass[tone])}>
@@ -202,7 +202,7 @@ function ResultsHeader({
   return (
     <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
       <h3 className="flex items-center gap-1.5 text-sm font-semibold text-slate-900">
-        <CheckCircle2 className="size-4 text-emerald-600" aria-hidden /> Latest upload result
+        <CheckCircle2 className="size-4 text-success" aria-hidden /> Latest upload result
       </h3>
       <Button variant="ghost" size="sm" onClick={onReset}>
         <X className="size-3.5" aria-hidden /> Clear result
@@ -221,7 +221,7 @@ function ColumnsList({ columns }: { columns: { name: string; detail: string; req
             <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-slate-700">
               {c.name}
             </code>
-            {c.required ? <span className="ml-1 text-rose-600">*</span> : null}
+            {c.required ? <span className="ml-1 text-danger">*</span> : null}
           </dt>
           <dd className="text-slate-500">{c.detail}</dd>
         </div>
@@ -316,7 +316,7 @@ function StudentsImportCard() {
     <SectionCard
       title={
         <span className="inline-flex items-center gap-2">
-          <UserPlus className="size-4 text-indigo-500" aria-hidden /> Students
+          <UserPlus className="size-4 text-accent" aria-hidden /> Students
         </span>
       }
       description="Creates student accounts from a CSV. Each new student gets the same one-time batch temporary password for this upload and must change it at first sign-in."
@@ -348,7 +348,7 @@ function StudentsImportCard() {
             </a>
             <Link
               href="/admin/users"
-              className="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline"
             >
               <Info className="size-3.5" aria-hidden /> Prefer one at a time? Use Users
             </Link>
@@ -380,7 +380,7 @@ function StudentsImportCard() {
 
         <div className="min-w-0 lg:rounded-xl lg:bg-slate-50/70 lg:p-4">
           {!r && !state.busy ? (
-            <div className="flex h-full min-h-44 flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 bg-white/60 px-5 py-8 text-center">
+            <div className="flex h-full min-h-44 flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 bg-surface/60 px-5 py-8 text-center">
               <FileSpreadsheet className="size-8 text-slate-300" aria-hidden />
               <p className="text-sm font-medium text-slate-600">No upload yet</p>
               <p className="max-w-xs text-xs leading-relaxed text-slate-500">
@@ -391,10 +391,10 @@ function StudentsImportCard() {
           ) : null}
 
           {state.busy ? (
-            <div className="flex min-h-44 flex-col items-center justify-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50/50 px-5 py-8 text-center">
-              <Upload className="size-7 animate-bounce text-indigo-500" aria-hidden />
-              <p className="text-sm font-medium text-indigo-900">Importing {state.fileName}…</p>
-              <p className="text-xs text-indigo-700">Checking every row. This only takes a moment.</p>
+            <div className="flex min-h-44 flex-col items-center justify-center gap-2 rounded-xl border border-accent-line bg-accent-soft/50 px-5 py-8 text-center">
+              <Upload className="size-7 animate-bounce text-accent" aria-hidden />
+              <p className="text-sm font-medium text-accent">Importing {state.fileName}…</p>
+              <p className="text-xs text-accent">Checking every row. This only takes a moment.</p>
             </div>
           ) : null}
 
@@ -412,20 +412,20 @@ function StudentsImportCard() {
               </div>
 
               {r.batchTemporaryPassword ? (
-                <div className="mt-3 rounded-xl border border-amber-300 bg-amber-50 p-3.5">
-                  <p className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-amber-900 uppercase">
+                <div className="mt-3 rounded-xl border border-warning-line bg-warning-soft p-3.5">
+                  <p className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-warning uppercase">
                     <AlertTriangle className="size-4" aria-hidden /> Batch temporary password — shown only once
                   </p>
-                  <p className="mt-1 text-xs leading-relaxed text-amber-900">
+                  <p className="mt-1 text-xs leading-relaxed text-warning">
                     Every student created by this upload signs in with this password and must change it at first
                     sign-in. Copy it now and share it securely; it cannot be shown again.
                   </p>
                   <div className="mt-2.5 flex items-center gap-2">
-                    <code className="min-w-0 flex-1 rounded-lg border border-amber-300 bg-white px-3 py-2 font-mono text-base font-semibold tracking-wide text-slate-900 select-all">
+                    <code className="min-w-0 flex-1 rounded-lg border border-warning-line bg-surface px-3 py-2 font-mono text-base font-semibold tracking-wide text-slate-900 select-all">
                       {r.batchTemporaryPassword}
                     </code>
                     <Button variant="outline" onClick={() => void copyPassword()} aria-label="Copy batch temporary password">
-                      {copied ? <Check className="size-4 text-emerald-600" aria-hidden /> : <Copy className="size-4" aria-hidden />}
+                      {copied ? <Check className="size-4 text-success" aria-hidden /> : <Copy className="size-4" aria-hidden />}
                       {copied ? "Copied" : "Copy"}
                     </Button>
                   </div>
@@ -440,7 +440,7 @@ function StudentsImportCard() {
               ) : null}
 
               {r.results.length > 0 ? (
-                <div className="mt-3 overflow-hidden rounded-xl border border-slate-200 bg-white">
+                <div className="mt-3 overflow-hidden rounded-xl border border-slate-200 bg-surface">
                   <Table>
                     <thead>
                       <tr>
@@ -471,7 +471,7 @@ function StudentsImportCard() {
 
 function StudentResultRow({ row }: { row: StudentImportRow }) {
   return (
-    <tr className={row.status === "error" ? "bg-rose-50/40" : undefined}>
+    <tr className={row.status === "error" ? "bg-danger-soft/40" : undefined}>
       <td className={cn(tdClass, "font-mono text-xs text-slate-500 tabular-nums")}>{row.row}</td>
       <td className={tdClass}>
         <RowStatusBadge status={row.status} />
@@ -482,7 +482,7 @@ function StudentResultRow({ row }: { row: StudentImportRow }) {
       <td className={tdClass}>
         {row.programmeCode ? <Badge tone="outline">{row.programmeCode}</Badge> : <span className="text-xs text-slate-400">—</span>}
       </td>
-      <td className={cn(tdClass, "max-w-64 text-xs", row.status === "error" ? "font-medium text-rose-700" : "text-slate-500")}>
+      <td className={cn(tdClass, "max-w-64 text-xs", row.status === "error" ? "font-medium text-danger" : "text-slate-500")}>
         {row.message || (row.status === "created" ? "Account created." : row.status === "skipped" ? "Already exists — skipped." : "—")}
       </td>
     </tr>
@@ -549,7 +549,7 @@ function EnrolmentsImportCard() {
     <SectionCard
       title={
         <span className="inline-flex items-center gap-2">
-          <Upload className="size-4 text-indigo-500" aria-hidden /> Enrolments
+          <Upload className="size-4 text-accent" aria-hidden /> Enrolments
         </span>
       }
       description="Enrols existing students into an offering (a course section in a term). Only enrolled students are considered when checking clashes, workload and notifications."
@@ -582,7 +582,7 @@ function EnrolmentsImportCard() {
             </a>
             <Link
               href="/admin/offerings"
-              className="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline"
             >
               <Info className="size-3.5" aria-hidden /> Offerings must exist first
             </Link>
@@ -614,7 +614,7 @@ function EnrolmentsImportCard() {
 
         <div className="min-w-0 lg:rounded-xl lg:bg-slate-50/70 lg:p-4">
           {!r && !state.busy ? (
-            <div className="flex h-full min-h-44 flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 bg-white/60 px-5 py-8 text-center">
+            <div className="flex h-full min-h-44 flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 bg-surface/60 px-5 py-8 text-center">
               <FileSpreadsheet className="size-8 text-slate-300" aria-hidden />
               <p className="text-sm font-medium text-slate-600">No upload yet</p>
               <p className="max-w-xs text-xs leading-relaxed text-slate-500">
@@ -625,10 +625,10 @@ function EnrolmentsImportCard() {
           ) : null}
 
           {state.busy ? (
-            <div className="flex min-h-44 flex-col items-center justify-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50/50 px-5 py-8 text-center">
-              <Upload className="size-7 animate-bounce text-indigo-500" aria-hidden />
-              <p className="text-sm font-medium text-indigo-900">Importing {state.fileName}…</p>
-              <p className="text-xs text-indigo-700">Matching students and offerings for every row.</p>
+            <div className="flex min-h-44 flex-col items-center justify-center gap-2 rounded-xl border border-accent-line bg-accent-soft/50 px-5 py-8 text-center">
+              <Upload className="size-7 animate-bounce text-accent" aria-hidden />
+              <p className="text-sm font-medium text-accent">Importing {state.fileName}…</p>
+              <p className="text-xs text-accent">Matching students and offerings for every row.</p>
             </div>
           ) : null}
 
@@ -653,7 +653,7 @@ function EnrolmentsImportCard() {
               ) : null}
 
               {r.results.length > 0 ? (
-                <div className="mt-3 overflow-hidden rounded-xl border border-slate-200 bg-white">
+                <div className="mt-3 overflow-hidden rounded-xl border border-slate-200 bg-surface">
                   <Table>
                     <thead>
                       <tr>
@@ -684,7 +684,7 @@ function EnrolmentsImportCard() {
 
 function EnrolmentResultRow({ row }: { row: EnrolmentImportRow }) {
   return (
-    <tr className={row.status === "error" ? "bg-rose-50/40" : undefined}>
+    <tr className={row.status === "error" ? "bg-danger-soft/40" : undefined}>
       <td className={cn(tdClass, "font-mono text-xs text-slate-500 tabular-nums")}>{row.row}</td>
       <td className={tdClass}>
         <RowStatusBadge status={row.status} />
@@ -692,14 +692,14 @@ function EnrolmentResultRow({ row }: { row: EnrolmentImportRow }) {
       <td className={cn(tdClass, "whitespace-nowrap")}>{row.term || "—"}</td>
       <td className={tdClass}>
         {row.courseCode ? (
-          <span className="font-mono text-xs font-semibold text-indigo-700">{row.courseCode}</span>
+          <span className="font-mono text-xs font-semibold text-accent">{row.courseCode}</span>
         ) : (
           "—"
         )}
       </td>
       <td className={tdClass}>{row.section || "—"}</td>
       <td className={cn(tdClass, "max-w-52 text-xs break-words")}>{row.student || "—"}</td>
-      <td className={cn(tdClass, "max-w-64 text-xs", row.status === "error" ? "font-medium text-rose-700" : "text-slate-500")}>
+      <td className={cn(tdClass, "max-w-64 text-xs", row.status === "error" ? "font-medium text-danger" : "text-slate-500")}>
         {row.message || (row.status === "enrolled" ? "Enrolled." : "Already enrolled — skipped.")}
       </td>
     </tr>

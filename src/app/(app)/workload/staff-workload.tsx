@@ -50,8 +50,8 @@ const LEVEL_BAR: Record<WorkloadLevel, string> = {
 function cellClass(level: WorkloadLevel | null, hasDeadlines: boolean): string {
   if (!hasDeadlines || !level) return "bg-slate-50 text-slate-300";
   if (level === "HIGH") return "bg-rose-500 text-white";
-  if (level === "MEDIUM") return "bg-amber-300 text-amber-950";
-  return "bg-emerald-100 text-emerald-800";
+  if (level === "MEDIUM") return "bg-amber-300 text-warning";
+  return "bg-success-soft-strong text-success";
 }
 
 function StaffWeekChart({
@@ -79,7 +79,7 @@ function StaffWeekChart({
               title={`Week of ${weekLabel(w.weekStart)}: ${w.deadlineCount} deadline(s), ${w.effortHours} h effort, max level ${w.maxLevel}, ${w.cellCount} offering(s) flagged`}
               className={cn(
                 "flex w-14 shrink-0 flex-col items-center gap-1.5 rounded-lg px-1 pt-1 pb-1.5 transition",
-                isSelected ? "bg-indigo-50 ring-1 ring-indigo-200" : "hover:bg-slate-50",
+                isSelected ? "bg-accent-soft ring-1 ring-accent-line" : "hover:bg-slate-50",
               )}
             >
               <span className="text-[10px] leading-none font-medium text-slate-400 tabular-nums">
@@ -99,7 +99,7 @@ function StaffWeekChart({
               <span
                 className={cn(
                   "text-[10px] leading-none font-medium whitespace-nowrap",
-                  isSelected ? "text-indigo-700" : "text-slate-500",
+                  isSelected ? "text-accent" : "text-slate-500",
                 )}
               >
                 {weekLabel(w.weekStart)}
@@ -207,7 +207,7 @@ export function StaffWorkload({ role }: { role: Exclude<Role, "STUDENT"> }) {
             <a
               href="/api/v1/admin/exports/workload.csv"
               download
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-300 bg-surface px-2.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
             >
               <Download className="size-3.5" aria-hidden /> Export CSV
             </a>
@@ -354,7 +354,7 @@ export function StaffWorkload({ role }: { role: Exclude<Role, "STUDENT"> }) {
                 >
                   {data.weeks.filter((w) => w.maxLevel !== "OK").length === 0 ? (
                     <p className="flex items-start gap-2 text-sm text-slate-500">
-                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-500" aria-hidden />
+                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-success" aria-hidden />
                       Every week is within the balanced thresholds for all offerings in scope.
                     </p>
                   ) : (
@@ -369,7 +369,7 @@ export function StaffWorkload({ role }: { role: Exclude<Role, "STUDENT"> }) {
                               className={cn(
                                 "flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left transition",
                                 week?.weekStart === w.weekStart
-                                  ? "border-indigo-200 bg-indigo-50/60"
+                                  ? "border-accent-line bg-accent-soft/60"
                                   : "border-slate-100 bg-slate-50/60 hover:bg-slate-100/70",
                               )}
                             >
@@ -377,7 +377,7 @@ export function StaffWorkload({ role }: { role: Exclude<Role, "STUDENT"> }) {
                                 <p className="text-sm font-medium text-slate-800">
                                   {weekLabel(w.weekStart)} – {weekLabel(w.weekEnd)}
                                   {w.isCurrent ? (
-                                    <span className="ml-1.5 text-[11px] font-medium text-indigo-600">now</span>
+                                    <span className="ml-1.5 text-[11px] font-medium text-accent">now</span>
                                   ) : null}
                                 </p>
                                 <p className="text-xs text-slate-500">
@@ -430,7 +430,7 @@ export function StaffWorkload({ role }: { role: Exclude<Role, "STUDENT"> }) {
                               );
                             })
                             .map((c) => (
-                              <tr key={c.offeringId} className={cn(c.hot && "bg-rose-50/30")}>
+                              <tr key={c.offeringId} className={cn(c.hot && "bg-danger-soft/30")}>
                                 <td className={tdClass}>
                                   <div className="flex items-center gap-2">
                                     <Badge tone="indigo">{c.courseCode}</Badge>
@@ -484,7 +484,7 @@ export function StaffWorkload({ role }: { role: Exclude<Role, "STUDENT"> }) {
                       <table className="border-separate border-spacing-1 text-xs">
                         <thead>
                           <tr>
-                            <th className="sticky left-0 z-10 bg-white pr-3 text-left text-[11px] font-semibold tracking-wide text-slate-400 uppercase">
+                            <th className="sticky left-0 z-10 bg-surface pr-3 text-left text-[11px] font-semibold tracking-wide text-slate-400 uppercase">
                               Offering
                             </th>
                             {data.weeks.map((w) => (
@@ -492,7 +492,7 @@ export function StaffWorkload({ role }: { role: Exclude<Role, "STUDENT"> }) {
                                 key={w.weekStart}
                                 className={cn(
                                   "px-1 pb-1 text-center text-[10px] font-medium whitespace-nowrap",
-                                  w.isCurrent ? "text-indigo-700" : "text-slate-400",
+                                  w.isCurrent ? "text-accent" : "text-slate-400",
                                 )}
                                 title={`Week of ${weekLabel(w.weekStart)}`}
                               >
@@ -506,10 +506,10 @@ export function StaffWorkload({ role }: { role: Exclude<Role, "STUDENT"> }) {
                             <tr key={o.id}>
                               <th
                                 scope="row"
-                                className="sticky left-0 z-10 max-w-56 bg-white pr-3 text-left font-medium whitespace-nowrap text-slate-700"
+                                className="sticky left-0 z-10 max-w-56 bg-surface pr-3 text-left font-medium whitespace-nowrap text-slate-700"
                                 title={`${o.courseCode} · ${o.courseTitle} (${o.section})`}
                               >
-                                <span className="text-indigo-600">{o.courseCode}</span>{" "}
+                                <span className="text-accent">{o.courseCode}</span>{" "}
                                 <span className="text-slate-700">{o.courseTitle}</span>
                               </th>
                               {data.weeks.map((w) => {
@@ -529,7 +529,7 @@ export function StaffWorkload({ role }: { role: Exclude<Role, "STUDENT"> }) {
                                       className={cn(
                                         "flex size-8 items-center justify-center rounded-md text-[11px] font-semibold tabular-nums transition focus-visible:ring-2 focus-visible:ring-indigo-500",
                                         cellClass(level, has),
-                                        week?.weekStart === w.weekStart && "ring-2 ring-indigo-400",
+                                        week?.weekStart === w.weekStart && "ring-2 ring-accent",
                                         has && "hover:brightness-95",
                                       )}
                                     >
@@ -549,7 +549,7 @@ export function StaffWorkload({ role }: { role: Exclude<Role, "STUDENT"> }) {
                         deadlines
                       </span>
                       <span className="inline-flex items-center gap-1.5">
-                        <span className="size-3 rounded-sm bg-emerald-100" aria-hidden /> Balanced
+                        <span className="size-3 rounded-sm bg-success-soft-strong" aria-hidden /> Balanced
                       </span>
                       <span className="inline-flex items-center gap-1.5">
                         <span className="size-3 rounded-sm bg-amber-300" aria-hidden /> Medium
@@ -558,7 +558,7 @@ export function StaffWorkload({ role }: { role: Exclude<Role, "STUDENT"> }) {
                         <span className="size-3 rounded-sm bg-rose-500" aria-hidden /> High
                       </span>
                       <span className="inline-flex items-center gap-1.5">
-                        <span className="size-3 rounded-sm ring-2 ring-indigo-400" aria-hidden /> Selected week
+                        <span className="size-3 rounded-sm ring-2 ring-accent" aria-hidden /> Selected week
                       </span>
                     </div>
                   </>
@@ -583,7 +583,7 @@ export function StaffWorkload({ role }: { role: Exclude<Role, "STUDENT"> }) {
                         key={h.activityId}
                         className={cn(
                           "rounded-xl border p-4",
-                          h.maxLevel === "HIGH" ? "border-rose-200 bg-rose-50/40" : "border-amber-200 bg-amber-50/40",
+                          h.maxLevel === "HIGH" ? "border-danger-line bg-danger-soft/40" : "border-warning-line bg-warning-soft/40",
                         )}
                       >
                         <div className="flex items-start justify-between gap-2">
@@ -602,18 +602,18 @@ export function StaffWorkload({ role }: { role: Exclude<Role, "STUDENT"> }) {
                           <LevelBadge level={h.maxLevel} short />
                         </div>
                         <div className="mt-3 grid grid-cols-3 gap-2 text-center">
-                          <div className="rounded-lg bg-white/80 px-2 py-1.5 ring-1 ring-slate-200/70">
+                          <div className="rounded-lg bg-surface/80 px-2 py-1.5 ring-1 ring-slate-200/70">
                             <p className="text-base font-semibold text-slate-900 tabular-nums">
                               {h.affectedStudentCount}
                               <span className="text-xs font-normal text-slate-400"> / {h.enrolledCount}</span>
                             </p>
                             <p className="text-[11px] text-slate-500">students affected</p>
                           </div>
-                          <div className="rounded-lg bg-white/80 px-2 py-1.5 ring-1 ring-slate-200/70">
-                            <p className="text-base font-semibold text-rose-600 tabular-nums">{h.highStudentCount}</p>
+                          <div className="rounded-lg bg-surface/80 px-2 py-1.5 ring-1 ring-slate-200/70">
+                            <p className="text-base font-semibold text-danger tabular-nums">{h.highStudentCount}</p>
                             <p className="text-[11px] text-slate-500">pushed to high</p>
                           </div>
-                          <div className="rounded-lg bg-white/80 px-2 py-1.5 ring-1 ring-slate-200/70">
+                          <div className="rounded-lg bg-surface/80 px-2 py-1.5 ring-1 ring-slate-200/70">
                             <p className="text-base font-semibold text-slate-900 tabular-nums">
                               {h.worstCount} <span className="text-xs font-normal text-slate-400">/</span>{" "}
                               {h.worstEffort}h
@@ -627,7 +627,7 @@ export function StaffWorkload({ role }: { role: Exclude<Role, "STUDENT"> }) {
                           </p>
                           <Link
                             href={`${base}/${h.offeringId}`}
-                            className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-indigo-600 hover:bg-white/70"
+                            className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-accent hover:bg-surface/70"
                           >
                             Review offering <ArrowRight className="size-3.5" aria-hidden />
                           </Link>
@@ -681,7 +681,7 @@ export function StaffWorkload({ role }: { role: Exclude<Role, "STUDENT"> }) {
                             <td className={cn(tdClass, "tabular-nums")}>{o.effortHours} h</td>
                             <td className={cn(tdClass, "tabular-nums")}>
                               {o.hotWeeks > 0 ? (
-                                <span className="font-semibold text-rose-600">{o.hotWeeks}</span>
+                                <span className="font-semibold text-danger">{o.hotWeeks}</span>
                               ) : (
                                 <span className="text-slate-400">0</span>
                               )}
@@ -692,7 +692,7 @@ export function StaffWorkload({ role }: { role: Exclude<Role, "STUDENT"> }) {
                             <td className={tdClass}>
                               <Link
                                 href={`${base}/${o.id}`}
-                                className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-indigo-600 hover:bg-indigo-50"
+                                className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-accent hover:bg-accent-soft"
                               >
                                 Open <ArrowRight className="size-3.5" aria-hidden />
                               </Link>

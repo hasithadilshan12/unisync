@@ -181,7 +181,7 @@ export function ReportsView({
               <a
                 href="/api/v1/admin/exports/reports.csv"
                 download
-                className="inline-flex h-9.5 items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                className="inline-flex h-9.5 items-center gap-2 rounded-lg border border-slate-300 bg-surface px-3.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
               >
                 <Download className="size-4" aria-hidden /> Export CSV
               </a>
@@ -212,7 +212,7 @@ export function ReportsView({
               className="w-full sm:w-60"
             />
             {res.loading ? (
-              <RefreshCw className="size-4 shrink-0 animate-spin text-indigo-500" aria-hidden />
+              <RefreshCw className="size-4 shrink-0 animate-spin text-accent" aria-hidden />
             ) : null}
           </div>
         </div>

@@ -58,7 +58,7 @@ export function ClashPairCard({
       {linkOfferings ? (
         <Link
           href={`/offerings/${item.offeringId}`}
-          className="mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-indigo-600 hover:bg-indigo-50"
+          className="mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-accent hover:bg-accent-soft"
         >
           Offering <ArrowUpRight className="size-3.5" aria-hidden />
         </Link>
@@ -67,12 +67,12 @@ export function ClashPairCard({
   );
 
   return (
-    <article className="rounded-xl border border-slate-200 bg-white p-4">
+    <article className="rounded-xl border border-slate-200 bg-surface p-4">
       <div className="space-y-3">
         {side("A", pair.a)}
         <div className="ml-9 flex items-center gap-2" aria-hidden>
           <span className="h-px flex-1 bg-slate-200" />
-          <span className="rounded-full bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-700 ring-1 ring-rose-200 ring-inset">
+          <span className="rounded-full bg-danger-soft px-2 py-0.5 text-[11px] font-semibold text-danger ring-1 ring-danger-line ring-inset">
             overlaps by {formatMinutes(pair.overlapMinutes)}
           </span>
           <span className="h-px flex-1 bg-slate-200" />
@@ -105,7 +105,7 @@ export function ClashPairCard({
 
       {pair.affectedStudents.length > 0 ? (
         <details className="group mt-2 text-xs text-slate-600">
-          <summary className="cursor-pointer list-none font-medium text-indigo-600 hover:text-indigo-800">
+          <summary className="cursor-pointer list-none font-medium text-accent hover:text-accent">
             View affected students ({pair.affectedStudents.length})
           </summary>
           <ul className="mt-2 grid grid-cols-1 gap-1 sm:grid-cols-2 lg:grid-cols-3">

@@ -39,11 +39,11 @@ const variantClass: Record<ButtonVariant, string> = {
   secondary:
     "bg-slate-100 text-slate-800 ring-1 ring-slate-200 ring-inset hover:bg-slate-200/80 active:bg-slate-200",
   outline:
-    "bg-white text-slate-700 shadow-[0_1px_2px_rgba(15,23,42,0.05)] ring-1 ring-slate-200 ring-inset hover:bg-slate-50 hover:text-slate-900 hover:ring-slate-300 active:bg-slate-100",
+    "bg-surface text-slate-700 shadow-[0_1px_2px_rgba(15,23,42,0.05)] ring-1 ring-slate-200 ring-inset hover:bg-slate-50 hover:text-slate-900 hover:ring-slate-300 active:bg-slate-100",
   ghost: "text-slate-600 hover:bg-slate-100 hover:text-slate-900",
   danger:
     "bg-linear-to-b from-rose-500 to-rose-600 text-white shadow-[0_1px_2px_rgba(15,23,42,0.1),0_8px_18px_-8px_rgba(225,29,72,0.6)] ring-1 ring-rose-700/25 ring-inset hover:to-rose-700 active:to-rose-700",
-  "danger-soft": "bg-rose-50 text-rose-700 ring-1 ring-rose-100 ring-inset hover:bg-rose-100",
+  "danger-soft": "bg-danger-soft text-danger ring-1 ring-danger-line ring-inset hover:bg-danger-soft-strong",
   success:
     "bg-linear-to-b from-emerald-500 to-emerald-600 text-white shadow-[0_1px_2px_rgba(15,23,42,0.1),0_8px_18px_-8px_rgba(5,150,105,0.6)] ring-1 ring-emerald-700/25 ring-inset hover:to-emerald-700 active:to-emerald-700",
 };
@@ -107,7 +107,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_32px_-20px_rgba(15,23,42,0.22)]",
+        "rounded-2xl border border-slate-200/80 bg-surface shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_32px_-20px_rgba(15,23,42,0.22)]",
         className,
       )}
       {...rest}
@@ -164,13 +164,13 @@ export type BadgeTone =
 
 const badgeTone: Record<BadgeTone, string> = {
   slate: "bg-slate-100 text-slate-700 ring-slate-200",
-  indigo: "bg-indigo-50 text-indigo-700 ring-indigo-200",
-  emerald: "bg-emerald-50 text-emerald-700 ring-emerald-200",
-  amber: "bg-amber-50 text-amber-800 ring-amber-200",
-  rose: "bg-rose-50 text-rose-700 ring-rose-200",
-  sky: "bg-sky-50 text-sky-700 ring-sky-200",
-  violet: "bg-violet-50 text-violet-700 ring-violet-200",
-  outline: "bg-white text-slate-600 ring-slate-200",
+  indigo: "bg-accent-soft text-accent ring-accent-line",
+  emerald: "bg-success-soft text-success ring-success-line",
+  amber: "bg-warning-soft text-warning ring-warning-line",
+  rose: "bg-danger-soft text-danger ring-danger-line",
+  sky: "bg-info-soft text-info ring-info-line",
+  violet: "bg-accent-soft text-accent ring-accent-line",
+  outline: "bg-surface text-slate-600 ring-slate-200",
 };
 
 export function Badge({
@@ -209,27 +209,27 @@ export const LEVEL_META: Record<
     tone: "emerald",
     icon: CheckCircle2,
     bar: "bg-emerald-500",
-    soft: "bg-emerald-50",
-    text: "text-emerald-700",
-    ring: "ring-emerald-200",
+    soft: "bg-success-soft",
+    text: "text-success",
+    ring: "ring-success-line",
   },
   MEDIUM: {
     label: "Medium",
     tone: "amber",
     icon: AlertTriangle,
     bar: "bg-amber-500",
-    soft: "bg-amber-50",
-    text: "text-amber-800",
-    ring: "ring-amber-200",
+    soft: "bg-warning-soft",
+    text: "text-warning",
+    ring: "ring-warning-line",
   },
   HIGH: {
     label: "High",
     tone: "rose",
     icon: Flame,
     bar: "bg-rose-500",
-    soft: "bg-rose-50",
-    text: "text-rose-700",
-    ring: "ring-rose-200",
+    soft: "bg-danger-soft",
+    text: "text-danger",
+    ring: "ring-danger-line",
   },
 };
 
@@ -272,7 +272,7 @@ export function ReportStatusBadge({ status }: { status: string }) {
 // ---------------------------------------------------------------------------
 
 const controlClass =
-  "w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-[border-color,box-shadow,background-color] duration-150 placeholder:text-slate-400 hover:border-slate-300 focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/15 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500 aria-[invalid=true]:border-rose-400 aria-[invalid=true]:ring-4 aria-[invalid=true]:ring-rose-500/15";
+  "w-full rounded-xl border border-slate-200 bg-surface px-3 text-sm text-slate-900 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-[border-color,box-shadow,background-color] duration-150 placeholder:text-slate-400 hover:border-slate-300 focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/15 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500 aria-[invalid=true]:border-danger aria-[invalid=true]:ring-4 aria-[invalid=true]:ring-rose-500/15";
 
 export function Input({ className, ...rest }: InputHTMLAttributes<HTMLInputElement>) {
   return <input className={cn(controlClass, "h-9.5", className)} {...rest} />;
@@ -315,11 +315,11 @@ export function Field({
     <div className={cn("space-y-1.5", className)}>
       <label htmlFor={htmlFor} className="block text-sm font-medium text-slate-700">
         {label}
-        {required ? <span className="ml-0.5 text-rose-500" aria-hidden> *</span> : null}
+        {required ? <span className="ml-0.5 text-danger" aria-hidden> *</span> : null}
       </label>
       {children}
       {error ? (
-        <p className="text-xs font-medium text-rose-600" role="alert">
+        <p className="text-xs font-medium text-danger" role="alert">
           {error}
         </p>
       ) : hint ? (
@@ -435,14 +435,14 @@ export function Modal({
           type="button"
           aria-label="Close panel"
           onClick={() => !busy && onClose()}
-          className="animate-overlay-in absolute inset-0 cursor-default bg-slate-900/40 backdrop-blur-[1px]"
+          className="animate-overlay-in absolute inset-0 cursor-default bg-slate-950/40 backdrop-blur-[1px]"
           tabIndex={-1}
         />
         <aside
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
-          className="animate-drawer-in relative flex h-full w-full max-w-xl flex-col bg-white shadow-2xl"
+          className="animate-drawer-in relative flex h-full w-full max-w-xl flex-col bg-surface shadow-2xl"
         >
           <div className="flex items-start justify-between gap-3 border-b border-slate-100 px-5 py-4">
             <div className="min-w-0">
@@ -485,7 +485,7 @@ export function Modal({
         aria-modal="true"
         aria-labelledby={titleId}
         className={cn(
-          "animate-pop-in relative my-auto flex max-h-[calc(100dvh-2rem)] w-full flex-col rounded-3xl bg-white shadow-[0_24px_70px_-20px_rgba(15,23,42,0.45)] ring-1 ring-slate-900/5",
+          "animate-pop-in relative my-auto flex max-h-[calc(100dvh-2rem)] w-full flex-col rounded-3xl bg-surface shadow-[0_24px_70px_-20px_rgba(15,23,42,0.45)] ring-1 ring-slate-900/5",
           widths[size],
         )}
       >
@@ -567,7 +567,7 @@ export function ConfirmDialog({
 // ---------------------------------------------------------------------------
 
 export function Spinner({ className }: { className?: string }) {
-  return <LoaderCircle className={cn("size-5 animate-spin text-indigo-600", className)} aria-hidden />;
+  return <LoaderCircle className={cn("size-5 animate-spin text-accent", className)} aria-hidden />;
 }
 
 export function LoadingBlock({ label = "Loading…", className }: { label?: string; className?: string }) {
@@ -595,13 +595,13 @@ export function ErrorState({
   code?: string;
 }) {
   return (
-    <div className={cn("flex flex-col items-center justify-center gap-3 rounded-xl border border-rose-200 bg-rose-50/60 px-5 py-10 text-center", className)} role="alert">
-      <XCircle className="size-8 text-rose-500" aria-hidden />
+    <div className={cn("flex flex-col items-center justify-center gap-3 rounded-xl border border-danger-line bg-danger-soft/60 px-5 py-10 text-center", className)} role="alert">
+      <XCircle className="size-8 text-danger" aria-hidden />
       <div>
-        <p className="text-sm font-semibold text-rose-800">
+        <p className="text-sm font-semibold text-danger">
           {code === "FORBIDDEN" ? "You do not have access to this view" : "Could not load this content"}
         </p>
-        <p className="mt-1 max-w-md text-sm text-rose-700/90">{message}</p>
+        <p className="mt-1 max-w-md text-sm text-danger/90">{message}</p>
       </div>
       {onRetry ? (
         <Button variant="outline" size="sm" onClick={onRetry}>
@@ -626,9 +626,9 @@ export function EmptyState({
   className?: string;
 }) {
   return (
-    <div className={cn("flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-slate-200 bg-linear-to-b from-slate-50/80 to-white px-6 py-12 text-center", className)}>
+    <div className={cn("flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-slate-200 bg-linear-to-b from-slate-50/80 to-surface px-6 py-12 text-center", className)}>
       {Icon ? (
-        <span className="flex size-12 items-center justify-center rounded-2xl bg-white text-indigo-500 shadow-sm ring-1 ring-slate-200/80">
+        <span className="flex size-12 items-center justify-center rounded-2xl bg-surface text-accent shadow-sm ring-1 ring-slate-200/80">
           <Icon className="size-5.5" aria-hidden />
         </span>
       ) : null}
@@ -653,10 +653,10 @@ export function Alert({
   action?: ReactNode;
 }) {
   const meta = {
-    info: { wrap: "border-sky-200 bg-sky-50 text-sky-900", Icon: Info, iconClass: "text-sky-600" },
-    success: { wrap: "border-emerald-200 bg-emerald-50 text-emerald-900", Icon: CheckCircle2, iconClass: "text-emerald-600" },
-    warning: { wrap: "border-amber-200 bg-amber-50 text-amber-900", Icon: TriangleAlert, iconClass: "text-amber-600" },
-    danger: { wrap: "border-rose-200 bg-rose-50 text-rose-900", Icon: AlertTriangle, iconClass: "text-rose-600" },
+    info: { wrap: "border-info-line bg-info-soft text-info", Icon: Info, iconClass: "text-info" },
+    success: { wrap: "border-success-line bg-success-soft text-success", Icon: CheckCircle2, iconClass: "text-success" },
+    warning: { wrap: "border-warning-line bg-warning-soft text-warning", Icon: TriangleAlert, iconClass: "text-warning" },
+    danger: { wrap: "border-danger-line bg-danger-soft text-danger", Icon: AlertTriangle, iconClass: "text-danger" },
   }[tone];
   const Icon = meta.Icon;
   return (
@@ -719,13 +719,13 @@ export function StatCard({
   className?: string;
 }) {
   const tones: Record<string, string> = {
-    indigo: "bg-indigo-50 text-indigo-600 ring-indigo-100",
-    emerald: "bg-emerald-50 text-emerald-600 ring-emerald-100",
-    amber: "bg-amber-50 text-amber-600 ring-amber-100",
-    rose: "bg-rose-50 text-rose-600 ring-rose-100",
+    indigo: "bg-accent-soft text-accent ring-accent-line",
+    emerald: "bg-success-soft text-success ring-success-line",
+    amber: "bg-warning-soft text-warning ring-warning-line",
+    rose: "bg-danger-soft text-danger ring-danger-line",
     slate: "bg-slate-100 text-slate-600 ring-slate-200",
-    sky: "bg-sky-50 text-sky-600 ring-sky-100",
-    violet: "bg-violet-50 text-violet-600 ring-violet-100",
+    sky: "bg-info-soft text-info ring-info-line",
+    violet: "bg-accent-soft text-accent ring-accent-line",
   };
   return (
     <Card className={cn("relative overflow-hidden p-5 transition-shadow duration-200 hover:shadow-[0_2px_4px_rgba(15,23,42,0.05),0_18px_40px_-20px_rgba(15,23,42,0.28)]", className)}>
@@ -775,7 +775,7 @@ export function Tabs({
             onClick={() => onChange(item.key)}
             className={cn(
               "inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-all duration-150",
-              active ? "bg-white text-indigo-700 shadow-[0_1px_2px_rgba(15,23,42,0.06),0_4px_10px_-4px_rgba(15,23,42,0.12)] ring-1 ring-slate-200/70" : "text-slate-600 hover:bg-white/60 hover:text-slate-900",
+              active ? "bg-surface text-accent shadow-[0_1px_2px_rgba(15,23,42,0.06),0_4px_10px_-4px_rgba(15,23,42,0.12)] ring-1 ring-slate-200/70" : "text-slate-600 hover:bg-surface/60 hover:text-slate-900",
             )}
           >
             {item.label}
@@ -783,7 +783,7 @@ export function Tabs({
               <span
                 className={cn(
                   "rounded-full px-1.5 py-0.5 text-[11px] leading-none font-semibold tabular-nums",
-                  active ? "bg-indigo-50 text-indigo-700" : "bg-slate-200/80 text-slate-600",
+                  active ? "bg-accent-soft text-accent" : "bg-slate-200/80 text-slate-600",
                 )}
               >
                 {item.count}

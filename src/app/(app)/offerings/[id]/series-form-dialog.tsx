@@ -297,7 +297,7 @@ export function SeriesFormDialog({
                       className={
                         active
                           ? "h-9 min-w-12 rounded-lg bg-indigo-600 px-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
-                          : "h-9 min-w-12 rounded-lg border border-slate-300 bg-white px-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
+                          : "h-9 min-w-12 rounded-lg border border-slate-300 bg-surface px-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
                       }
                     >
                       {WEEKDAY_SHORT[d]}

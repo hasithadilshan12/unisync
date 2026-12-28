@@ -297,7 +297,7 @@ export function UserFormDialog({
         </div>
 
         {isStudent ? (
-          <div className="grid grid-cols-1 gap-4 rounded-xl border border-sky-200 bg-sky-50/60 p-3.5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 rounded-xl border border-info-line bg-info-soft/60 p-3.5 sm:grid-cols-2">
             <Field
               label="Registration number"
               htmlFor="user-reg"
@@ -597,13 +597,13 @@ export function TempPasswordDialog({
               {password ?? "—"}
             </code>
             <Button variant="outline" onClick={() => void copy()} aria-label="Copy temporary password">
-              {copied ? <Check className="size-4 text-emerald-600" aria-hidden /> : <Copy className="size-4" aria-hidden />}
+              {copied ? <Check className="size-4 text-success" aria-hidden /> : <Copy className="size-4" aria-hidden />}
               {copied ? "Copied" : "Copy"}
             </Button>
           </div>
         </div>
         {target ? (
-          <div className="rounded-xl border border-slate-200 bg-white p-3.5 text-xs leading-relaxed text-slate-600">
+          <div className="rounded-xl border border-slate-200 bg-surface p-3.5 text-xs leading-relaxed text-slate-600">
             <p className="font-semibold text-slate-800">Message you can send</p>
             <p className="mt-1">
               Hi {target.name.split(" ")[0]}, your UniSync account ({target.email}) has been set up. Sign in and
@@ -715,7 +715,7 @@ export function UserDetailDrawer({
             ) : null}
           </div>
 
-          <dl className="grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-white p-4 text-sm sm:grid-cols-2">
+          <dl className="grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-surface p-4 text-sm sm:grid-cols-2">
             <div>
               <dt className="flex items-center gap-1.5 text-xs text-slate-500">
                 <Mail className="size-3.5" aria-hidden /> Email
@@ -778,7 +778,7 @@ export function UserDetailDrawer({
               )}
               <button
                 type="button"
-                className="mt-2 inline-flex text-xs font-medium text-indigo-600 hover:underline"
+                className="mt-2 inline-flex text-xs font-medium text-accent hover:underline"
                 onClick={() => {
                   onClose();
                   router.push("/admin/coordinators");
@@ -811,7 +811,7 @@ export function UserDetailDrawer({
                       </span>
                       <button
                         type="button"
-                        className="text-xs font-medium text-indigo-600 hover:underline"
+                        className="text-xs font-medium text-accent hover:underline"
                         onClick={() => {
                           onClose();
                           router.push(`/admin/offerings/${o.offeringId}`);

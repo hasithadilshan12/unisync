@@ -569,9 +569,9 @@ export function OfferingWorkspace({
             bodyClassName="p-4 sm:p-5"
           >
             {seriesId ? (
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-indigo-200 bg-indigo-50/70 px-3.5 py-2.5 text-sm text-indigo-900">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-accent-line bg-accent-soft/70 px-3.5 py-2.5 text-sm text-accent">
                 <p className="flex items-center gap-1.5">
-                  <Layers className="size-4 shrink-0 text-indigo-500" aria-hidden />
+                  <Layers className="size-4 shrink-0 text-accent" aria-hidden />
                   <span>
                     Showing only sessions from{" "}
                     <strong>{seriesLabel ? `“${seriesLabel}”` : "one weekly series"}</strong>
@@ -639,14 +639,14 @@ export function OfferingWorkspace({
                         "inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium transition-colors",
                         active
                           ? "bg-indigo-600 text-white shadow-sm"
-                          : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50",
+                          : "border border-slate-200 bg-surface text-slate-600 hover:bg-slate-50",
                       )}
                     >
                       {t.label}
                       <span
                         className={cn(
                           "rounded-full px-1.5 py-0.5 text-[10px] leading-none font-semibold tabular-nums",
-                          active ? "bg-white/20 text-white" : "bg-slate-100 text-slate-600",
+                          active ? "bg-surface/20 text-white" : "bg-slate-100 text-slate-600",
                         )}
                       >
                         {t.count}
@@ -844,7 +844,7 @@ export function OfferingWorkspace({
             <div className="mt-3 border-t border-slate-100 pt-3">
               <Link
                 href="/calendar"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-indigo-600 hover:text-indigo-700 hover:underline"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent hover:underline"
               >
                 <Clock className="size-3.5" aria-hidden /> View everything on the term calendar
               </Link>
@@ -1014,7 +1014,7 @@ export function OfferingWorkspace({
             <strong>{deleteTarget?.title}</strong> has never been published, so no student has seen it. Deleting
             it cannot be undone.
             {deleteError ? (
-              <span className="mt-2 block rounded-lg bg-rose-50 px-2.5 py-2 text-xs font-medium text-rose-700">
+              <span className="mt-2 block rounded-lg bg-danger-soft px-2.5 py-2 text-xs font-medium text-danger">
                 {deleteError}
               </span>
             ) : null}
@@ -1105,7 +1105,7 @@ export function OfferingWorkspace({
                 setSeriesCancelDate(e.target.value);
                 setSeriesCancelError(null);
               }}
-              className="h-9.5 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 shadow-xs focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/25 focus:outline-none"
+              className="h-9.5 w-full rounded-lg border border-slate-300 bg-surface px-3 text-sm text-slate-900 shadow-xs focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/25 focus:outline-none"
             />
           </Field>
           <Field
@@ -1140,7 +1140,7 @@ function BackLink({ basePath }: { basePath: string }) {
   return (
     <Link
       href={basePath}
-      className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-indigo-700"
+      className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-accent"
     >
       <ArrowLeft className="size-4" aria-hidden /> All offerings
     </Link>
@@ -1159,9 +1159,9 @@ function MiniStat({
   tone: "sky" | "emerald" | "amber" | "slate";
 }) {
   const tones: Record<string, string> = {
-    sky: "bg-sky-50 text-sky-600",
-    emerald: "bg-emerald-50 text-emerald-600",
-    amber: "bg-amber-50 text-amber-600",
+    sky: "bg-info-soft text-info",
+    emerald: "bg-success-soft text-success",
+    amber: "bg-warning-soft text-warning",
     slate: "bg-slate-100 text-slate-600",
   };
   return (
@@ -1218,9 +1218,9 @@ function ActivityCard({
   return (
     <li
       className={cn(
-        "rounded-xl border bg-white p-3.5 transition-colors",
-        a.status === "DRAFT" && "border-dashed border-amber-300 bg-amber-50/30",
-        a.status === "PUBLISHED" && "border-slate-200 hover:border-indigo-200",
+        "rounded-xl border bg-surface p-3.5 transition-colors",
+        a.status === "DRAFT" && "border-dashed border-warning-line bg-warning-soft/30",
+        a.status === "PUBLISHED" && "border-slate-200 hover:border-accent-line",
         a.status === "CANCELLED" && "border-slate-200 bg-slate-50/70",
       )}
     >
@@ -1243,7 +1243,7 @@ function ActivityCard({
             type="button"
             onClick={onView}
             className={cn(
-              "mt-1.5 block max-w-full text-left text-sm font-semibold transition-colors hover:text-indigo-700 hover:underline focus-visible:underline focus-visible:outline-none",
+              "mt-1.5 block max-w-full text-left text-sm font-semibold transition-colors hover:text-accent hover:underline focus-visible:underline focus-visible:outline-none",
               a.status === "CANCELLED" ? "text-slate-500 line-through" : "text-slate-900",
             )}
           >
@@ -1279,9 +1279,9 @@ function ActivityCard({
           ) : null}
 
           {a.isRescheduled ? (
-            <p className="mt-1.5 rounded-lg border border-amber-200/80 bg-amber-50 px-2.5 py-1.5 text-xs text-amber-900">
+            <p className="mt-1.5 rounded-lg border border-warning-line/80 bg-warning-soft px-2.5 py-1.5 text-xs text-warning">
               <span className="font-semibold">Was:</span>{" "}
-              <span className="line-through decoration-amber-700/40">{prev ?? "an earlier time"}</span>
+              <span className="line-through decoration-warning/40">{prev ?? "an earlier time"}</span>
               {a.rescheduledFrom?.reason ? <> · {a.rescheduledFrom.reason}</> : null}
             </p>
           ) : null}
@@ -1294,7 +1294,7 @@ function ActivityCard({
             <button
               type="button"
               onClick={onSeries}
-              className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:underline"
+              className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline"
             >
               <Layers className="size-3.5" aria-hidden /> Show this series only
             </button>
@@ -1317,7 +1317,7 @@ function ActivityCard({
               <Button
                 variant="ghost"
                 size="sm"
-                className="text-rose-600 hover:bg-rose-50 hover:text-rose-700"
+                className="text-danger hover:bg-danger-soft hover:text-danger"
                 onClick={onDelete}
                 disabled={busy}
                 aria-label={`Delete draft ${a.title}`}
@@ -1335,7 +1335,7 @@ function ActivityCard({
               <Button
                 variant="ghost"
                 size="sm"
-                className="text-rose-600 hover:bg-rose-50 hover:text-rose-700"
+                className="text-danger hover:bg-danger-soft hover:text-danger"
                 onClick={onCancel}
                 disabled={busy}
               >

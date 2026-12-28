@@ -57,32 +57,32 @@ const TYPE_META: Record<string, { label: string; icon: typeof Bell; tone: string
   CONFLICT_REPORT_SUBMITTED: {
     label: "Conflict report",
     icon: MessageSquareWarning,
-    tone: "bg-rose-50 text-rose-600 ring-rose-100",
+    tone: "bg-danger-soft text-danger ring-danger-line",
   },
   CONFLICT_REPORT_UPDATED: {
     label: "Report update",
     icon: MessageSquareWarning,
-    tone: "bg-sky-50 text-sky-600 ring-sky-100",
+    tone: "bg-info-soft text-info ring-info-line",
   },
   CONFLICT_OVERRIDE: {
     label: "Override",
     icon: ShieldAlert,
-    tone: "bg-amber-50 text-amber-600 ring-amber-100",
+    tone: "bg-warning-soft text-warning ring-warning-line",
   },
   WORKLOAD_OVERRIDE: {
     label: "Override",
     icon: ShieldAlert,
-    tone: "bg-amber-50 text-amber-600 ring-amber-100",
+    tone: "bg-warning-soft text-warning ring-warning-line",
   },
   ACTIVITY_PUBLISHED: {
     label: "Published",
     icon: Megaphone,
-    tone: "bg-indigo-50 text-indigo-600 ring-indigo-100",
+    tone: "bg-accent-soft text-accent ring-accent-line",
   },
   ACTIVITY_RESCHEDULED: {
     label: "Rescheduled",
     icon: Clock,
-    tone: "bg-amber-50 text-amber-600 ring-amber-100",
+    tone: "bg-warning-soft text-warning ring-warning-line",
   },
   ACTIVITY_CANCELLED: {
     label: "Cancelled",
@@ -92,7 +92,7 @@ const TYPE_META: Record<string, { label: string; icon: typeof Bell; tone: string
   DEADLINE_REMINDER: {
     label: "Deadline reminder",
     icon: BellRing,
-    tone: "bg-rose-50 text-rose-600 ring-rose-100",
+    tone: "bg-danger-soft text-danger ring-danger-line",
   },
 };
 
@@ -240,7 +240,7 @@ export default function NotificationsPage() {
                       <Card
                         className={cn(
                           "flex items-start gap-3.5 p-4 transition",
-                          !n.isRead && "border-indigo-200 bg-indigo-50/40",
+                          !n.isRead && "border-accent-line bg-accent-soft/40",
                         )}
                       >
                         <span
@@ -255,7 +255,7 @@ export default function NotificationsPage() {
                           <div className="flex flex-wrap items-center gap-2">
                             <Badge tone={n.isRead ? "outline" : "indigo"}>{meta.label}</Badge>
                             {!n.isRead ? (
-                              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-700">
+                              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-accent">
                                 <span className="size-1.5 rounded-full bg-indigo-500" aria-hidden />
                                 Unread
                               </span>

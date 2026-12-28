@@ -228,7 +228,7 @@ export function LecturersPanel({
               <Button
                 variant="ghost"
                 size="sm"
-                className="text-rose-600 hover:bg-rose-50 hover:text-rose-700"
+                className="text-danger hover:bg-danger-soft hover:text-danger"
                 onClick={() => {
                   setRemoveError(null);
                   setRemoving(l);
@@ -285,7 +285,7 @@ export function LecturersPanel({
             <strong>{removing?.fullName}</strong> will lose access to this offering. Activities they conduct
             stay on the timetable. Remove them from public listings only if the assignment is wrong.
             {removeError ? (
-              <span className="mt-2 block rounded-lg bg-rose-50 px-2.5 py-2 text-xs font-medium text-rose-700">
+              <span className="mt-2 block rounded-lg bg-danger-soft px-2.5 py-2 text-xs font-medium text-danger">
                 {removeError}
               </span>
             ) : null}
@@ -372,7 +372,7 @@ export function EnrolmentsPanel({
       <p className="text-xs text-slate-500">
         Enrolled students receive notifications for published activities and are counted in clash and workload
         checks. Enrolling many students at once? Use the{" "}
-        <a href="/admin/import" className="font-medium text-indigo-600 hover:underline">
+        <a href="/admin/import" className="font-medium text-accent hover:underline">
           enrolment CSV import
         </a>
         .
@@ -446,7 +446,7 @@ export function EnrolmentsPanel({
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="text-rose-600 hover:bg-rose-50 hover:text-rose-700"
+                          className="text-danger hover:bg-danger-soft hover:text-danger"
                           onClick={() => {
                             setRemoveError(null);
                             setRemoving(s);
@@ -493,7 +493,7 @@ export function EnrolmentsPanel({
             offering&apos;s activities on their calendar, workload or notifications. Their past submissions are
             not affected.
             {removeError ? (
-              <span className="mt-2 block rounded-lg bg-rose-50 px-2.5 py-2 text-xs font-medium text-rose-700">
+              <span className="mt-2 block rounded-lg bg-danger-soft px-2.5 py-2 text-xs font-medium text-danger">
                 {removeError}
               </span>
             ) : null}
@@ -656,7 +656,7 @@ function AddStudentsDialog({
         ) : null}
         <p className="text-xs text-slate-500">
           Tip: to enrol a whole batch from a spreadsheet, use the{" "}
-          <a href="/admin/import" className="font-medium text-indigo-600 hover:underline">
+          <a href="/admin/import" className="font-medium text-accent hover:underline">
             enrolment CSV import
           </a>{" "}
           instead.

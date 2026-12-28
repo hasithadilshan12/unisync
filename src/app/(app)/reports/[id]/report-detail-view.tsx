@@ -49,7 +49,7 @@ function SessionCard({
   href: string;
 }) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4">
+    <div className="rounded-2xl border border-slate-200 bg-surface p-4">
       <div className="flex items-center justify-between gap-2">
         <p className="text-xs font-semibold tracking-wide text-slate-400 uppercase">{label}</p>
         <Badge tone={activity.status === "PUBLISHED" ? "emerald" : activity.status === "CANCELLED" ? "slate" : "amber"}>
@@ -88,7 +88,7 @@ function SessionCard({
       <div className="mt-3 border-t border-slate-100 pt-3">
         <Link
           href={href}
-          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-medium text-indigo-600 hover:bg-indigo-50"
+          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-medium text-accent hover:bg-accent-soft"
         >
           Open offering workspace <ArrowUpRight className="size-3.5" aria-hidden />
         </Link>
@@ -242,16 +242,16 @@ export function ReportDetailView({ reportId, role }: { reportId: string; role: R
           {/* Sessions */}
           <div>
             {overlap > 0 ? (
-              <div className="mb-3 flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-sm text-rose-900">
-                <TriangleAlert className="mt-0.5 size-4.5 shrink-0 text-rose-600" aria-hidden />
+              <div className="mb-3 flex items-start gap-2.5 rounded-xl border border-danger-line bg-danger-soft px-3.5 py-3 text-sm text-danger">
+                <TriangleAlert className="mt-0.5 size-4.5 shrink-0 text-danger" aria-hidden />
                 <p>
                   According to the current timetable these sessions still overlap by{" "}
                   <span className="font-semibold">{formatMinutes(overlap)}</span>.
                 </p>
               </div>
             ) : (
-              <div className="mb-3 flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-3 text-sm text-emerald-900">
-                <CheckCircle2 className="mt-0.5 size-4.5 shrink-0 text-emerald-600" aria-hidden />
+              <div className="mb-3 flex items-start gap-2.5 rounded-xl border border-success-line bg-success-soft px-3.5 py-3 text-sm text-success">
+                <CheckCircle2 className="mt-0.5 size-4.5 shrink-0 text-success" aria-hidden />
                 <p>
                   In the current timetable these sessions no longer overlap. If they were rescheduled after
                   the report, you can mark the report resolved.
@@ -420,7 +420,7 @@ export function ReportDetailView({ reportId, role }: { reportId: string; role: R
                       </Button>
                     ) : null}
                     {report.status === "UNDER_REVIEW" ? (
-                      <p className="flex items-center gap-1.5 text-xs font-medium text-amber-700">
+                      <p className="flex items-center gap-1.5 text-xs font-medium text-warning">
                         <ShieldAlert className="size-3.5" aria-hidden /> This report is under review.
                       </p>
                     ) : null}
@@ -551,7 +551,7 @@ function BackLink({ href }: { href: string }) {
   return (
     <Link
       href={href}
-      className="mb-3 inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-indigo-700"
+      className="mb-3 inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-accent"
     >
       <ArrowLeft className="size-4" aria-hidden /> Back to conflict reports
     </Link>

@@ -254,7 +254,7 @@ export function UsersView() {
       {res.error && !data ? <ErrorState message={res.error.message} code={res.error.code} onRetry={res.reload} /> : null}
 
       {!data && res.loading ? (
-        <div className="space-y-2 rounded-2xl border border-slate-200 bg-white p-4">
+        <div className="space-y-2 rounded-2xl border border-slate-200 bg-surface p-4">
           {Array.from({ length: 6 }).map((_, i) => (
             <Skeleton key={i} className="h-12 w-full" />
           ))}
@@ -320,7 +320,7 @@ export function UsersView() {
                             <button
                               type="button"
                               onClick={() => setDetailId(u.id)}
-                              className="text-left text-sm font-semibold text-slate-900 hover:text-indigo-700 hover:underline focus-visible:underline focus-visible:outline-none"
+                              className="text-left text-sm font-semibold text-slate-900 hover:text-accent hover:underline focus-visible:underline focus-visible:outline-none"
                             >
                               {u.fullName}
                             </button>
@@ -377,7 +377,7 @@ export function UsersView() {
                                 <Button
                                   variant="ghost"
                                   size="sm"
-                                  className="text-rose-600 hover:bg-rose-50 hover:text-rose-700"
+                                  className="text-danger hover:bg-danger-soft hover:text-danger"
                                   onClick={() => {
                                     setToggleError(null);
                                     setToggleTarget(u);
@@ -465,7 +465,7 @@ export function UsersView() {
             signed out of every session and cannot sign in until reactivated. Their offerings, activities and history
             are kept.
             {toggleError ? (
-              <span className="mt-2 block rounded-lg bg-rose-50 px-2.5 py-2 text-xs font-medium text-rose-700">
+              <span className="mt-2 block rounded-lg bg-danger-soft px-2.5 py-2 text-xs font-medium text-danger">
                 {toggleError}
               </span>
             ) : null}

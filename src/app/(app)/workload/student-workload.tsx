@@ -64,7 +64,7 @@ function WeekChart({
               title={`${weekLabel(w.weekStart)} – ${weekLabel(w.weekEnd)}: ${w.deadlineCount} deadline(s), ${w.effortHours} h effort, ${w.contactHours} h contact — ${w.level}`}
               className={cn(
                 "group flex w-12 shrink-0 flex-col items-center gap-1.5 rounded-lg px-1 pt-1 pb-1.5 transition",
-                isSelected ? "bg-indigo-50 ring-1 ring-indigo-200" : "hover:bg-slate-50",
+                isSelected ? "bg-accent-soft ring-1 ring-accent-line" : "hover:bg-slate-50",
               )}
             >
               <span className="text-[10px] leading-none font-medium text-slate-400 tabular-nums">
@@ -80,7 +80,7 @@ function WeekChart({
               <span
                 className={cn(
                   "text-[10px] leading-none font-medium whitespace-nowrap",
-                  isSelected ? "text-indigo-700" : "text-slate-500",
+                  isSelected ? "text-accent" : "text-slate-500",
                 )}
               >
                 {weekLabel(w.weekStart)}
@@ -103,29 +103,29 @@ function WeekChart({
 function Thresholds({ rules }: { rules: RulesSummary }) {
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-      <div className="rounded-xl border border-emerald-100 bg-emerald-50/60 p-3">
-        <p className="flex items-center gap-1.5 text-sm font-semibold text-emerald-800">
+      <div className="rounded-xl border border-success-line bg-success-soft/60 p-3">
+        <p className="flex items-center gap-1.5 text-sm font-semibold text-success">
           <CheckCircle2 className="size-4" aria-hidden /> Balanced
         </p>
-        <p className="mt-1 text-xs leading-relaxed text-emerald-900/80">
+        <p className="mt-1 text-xs leading-relaxed text-success/80">
           Fewer than {rules.mediumDeadlineCount} deadlines and under {rules.mediumEffortHours} h of effort
           in any {rules.windowDays}-day window.
         </p>
       </div>
-      <div className="rounded-xl border border-amber-100 bg-amber-50/60 p-3">
-        <p className="flex items-center gap-1.5 text-sm font-semibold text-amber-800">
+      <div className="rounded-xl border border-warning-line bg-warning-soft/60 p-3">
+        <p className="flex items-center gap-1.5 text-sm font-semibold text-warning">
           <TriangleAlert className="size-4" aria-hidden /> Medium
         </p>
-        <p className="mt-1 text-xs leading-relaxed text-amber-900/80">
+        <p className="mt-1 text-xs leading-relaxed text-warning/80">
           {rules.mediumDeadlineCount}+ deadlines or {rules.mediumEffortHours}+ h of effort in any{" "}
           {rules.windowDays}-day window.
         </p>
       </div>
-      <div className="rounded-xl border border-rose-100 bg-rose-50/60 p-3">
-        <p className="flex items-center gap-1.5 text-sm font-semibold text-rose-800">
+      <div className="rounded-xl border border-danger-line bg-danger-soft/60 p-3">
+        <p className="flex items-center gap-1.5 text-sm font-semibold text-danger">
           <Flame className="size-4" aria-hidden /> High
         </p>
-        <p className="mt-1 text-xs leading-relaxed text-rose-900/80">
+        <p className="mt-1 text-xs leading-relaxed text-danger/80">
           {rules.highDeadlineCount}+ deadlines or {rules.highEffortHours}+ h of effort in any{" "}
           {rules.windowDays}-day window.
         </p>
@@ -199,7 +199,7 @@ export function StudentWorkload() {
         actions={
           <Link
             href="/calendar"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-surface px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
           >
             <CalendarDays className="size-3.5" aria-hidden /> Open calendar
           </Link>
@@ -220,8 +220,8 @@ export function StudentWorkload() {
             <Card
               className={cn(
                 "p-5 lg:col-span-2",
-                current?.level === "HIGH" && "border-rose-200 bg-rose-50/40",
-                current?.level === "MEDIUM" && "border-amber-200 bg-amber-50/40",
+                current?.level === "HIGH" && "border-danger-line bg-danger-soft/40",
+                current?.level === "MEDIUM" && "border-warning-line bg-warning-soft/40",
               )}
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
@@ -251,13 +251,13 @@ export function StudentWorkload() {
                   </p>
                 </div>
                 {current ? (
-                  <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
+                  <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-surface shadow-sm ring-1 ring-slate-200">
                     {current.level === "HIGH" ? (
-                      <Flame className="size-7 text-rose-500" aria-hidden />
+                      <Flame className="size-7 text-danger" aria-hidden />
                     ) : current.level === "MEDIUM" ? (
-                      <TriangleAlert className="size-7 text-amber-500" aria-hidden />
+                      <TriangleAlert className="size-7 text-warning" aria-hidden />
                     ) : (
-                      <CheckCircle2 className="size-7 text-emerald-500" aria-hidden />
+                      <CheckCircle2 className="size-7 text-success" aria-hidden />
                     )}
                   </div>
                 ) : null}
@@ -280,7 +280,7 @@ export function StudentWorkload() {
                   data.weeks.map((w, i) => (
                     <span
                       key={w.weekStart}
-                      className={cn("h-full flex-1", LEVEL_BAR[w.level], i > 0 && "border-l border-white")}
+                      className={cn("h-full flex-1", LEVEL_BAR[w.level], i > 0 && "border-l border-surface")}
                     />
                   ))
                 ) : null}
@@ -335,7 +335,7 @@ export function StudentWorkload() {
                         <p className="text-sm font-semibold text-slate-900">
                           Week of {weekLabel(week.weekStart)} – {weekLabel(week.weekEnd)}
                           {data.today >= week.weekStart && data.today <= week.weekEnd ? (
-                            <span className="ml-2 rounded-full bg-indigo-100 px-2 py-0.5 text-[11px] font-medium text-indigo-700">
+                            <span className="ml-2 rounded-full bg-accent-soft-strong px-2 py-0.5 text-[11px] font-medium text-accent">
                               This week
                             </span>
                           ) : null}
@@ -354,11 +354,11 @@ export function StudentWorkload() {
                         {week.deadlines.map((d) => (
                           <li
                             key={d.id}
-                            className="flex items-start justify-between gap-3 rounded-xl border border-slate-100 bg-white px-3 py-2.5"
+                            className="flex items-start justify-between gap-3 rounded-xl border border-slate-100 bg-surface px-3 py-2.5"
                           >
                             <div className="min-w-0">
                               <p className="text-sm font-medium text-slate-900">
-                                <span className="text-indigo-600">{d.courseCode}</span> · {d.title}
+                                <span className="text-accent">{d.courseCode}</span> · {d.title}
                               </p>
                               <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-slate-500">
                                 <span className="inline-flex items-center gap-1">

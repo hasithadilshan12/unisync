@@ -281,8 +281,8 @@ function UpcomingList({ items, emptyText }: { items: UpcomingItem[]; emptyText: 
             <span
               className={
                 isSession
-                  ? "mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 ring-1 ring-indigo-100"
-                  : "mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600 ring-1 ring-amber-100"
+                  ? "mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent ring-1 ring-accent-line"
+                  : "mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl bg-warning-soft text-warning ring-1 ring-warning-line"
               }
             >
               {isSession ? <CalendarDays className="size-4.5" aria-hidden /> : <ClipboardList className="size-4.5" aria-hidden />}
@@ -310,7 +310,7 @@ function UpcomingList({ items, emptyText }: { items: UpcomingItem[]; emptyText: 
             </div>
             <Link
               href={`/calendar?event=${item.id}`}
-              className="mt-0.5 hidden shrink-0 rounded-lg px-2 py-1 text-xs font-medium text-indigo-600 hover:bg-indigo-50 sm:inline-block"
+              className="mt-0.5 hidden shrink-0 rounded-lg px-2 py-1 text-xs font-medium text-accent hover:bg-accent-soft sm:inline-block"
             >
               View
             </Link>
@@ -357,7 +357,7 @@ function ReportCompactList({ reports }: { reports: ReportItem[] }) {
               </div>
               <Link
                 href={`/reports/${r.id}`}
-                className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-indigo-600 hover:bg-indigo-50"
+                className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-accent hover:bg-accent-soft"
               >
                 Open <ArrowRight className="size-3.5" aria-hidden />
               </Link>
@@ -400,7 +400,7 @@ function HotspotsList({ hotspots, offeringBase }: { hotspots: OverviewHotspot[];
   if (hotspots.length === 0) {
     return (
       <p className="flex items-center gap-2 text-sm text-slate-500">
-        <CheckCircle2 className="size-4 text-emerald-500" aria-hidden />
+        <CheckCircle2 className="size-4 text-success" aria-hidden />
         No upcoming deadline is currently pushing students above the thresholds.
       </p>
     );
@@ -408,7 +408,7 @@ function HotspotsList({ hotspots, offeringBase }: { hotspots: OverviewHotspot[];
   return (
     <ul className="space-y-2.5">
       {hotspots.map((h) => (
-        <li key={h.activityId} className="rounded-xl border border-slate-100 bg-white px-3 py-2.5">
+        <li key={h.activityId} className="rounded-xl border border-slate-100 bg-surface px-3 py-2.5">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
@@ -430,7 +430,7 @@ function HotspotsList({ hotspots, offeringBase }: { hotspots: OverviewHotspot[];
           <div className="mt-2 flex flex-wrap gap-2">
             <Link
               href={`${offeringBase}/${h.offeringId}`}
-              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-indigo-600 hover:bg-indigo-50"
+              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-accent hover:bg-accent-soft"
             >
               Review offering <ArrowRight className="size-3.5" aria-hidden />
             </Link>
@@ -511,7 +511,7 @@ function StudentDashboard({ data, term }: { data: StudentBlock; term: TermLite |
             title="Workload this week"
             description={data.currentWeek ? `${formatColomboDate(data.currentWeek.weekStart + "T00:00:00+05:30")} week` : undefined}
             actions={
-              <Link href="/workload" className="text-xs font-medium text-indigo-600 hover:text-indigo-800">
+              <Link href="/workload" className="text-xs font-medium text-accent hover:text-accent">
                 My workload →
               </Link>
             }
@@ -575,7 +575,7 @@ function StudentDashboard({ data, term }: { data: StudentBlock; term: TermLite |
                     <li key={d.id} className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <p className="truncate text-sm font-medium text-slate-800">
-                          <span className="text-indigo-600">{d.courseCode}</span> · {d.title}
+                          <span className="text-accent">{d.courseCode}</span> · {d.title}
                         </p>
                         <p className="text-xs text-slate-500">
                           {d.dueLabel ?? formatColomboDateTime(d.dueAt)} · ≈ {d.estimatedHours} h
@@ -596,7 +596,7 @@ function StudentDashboard({ data, term }: { data: StudentBlock; term: TermLite |
           title="My courses this term"
           description={term ? term.name : undefined}
           actions={
-            <Link href="/calendar" className="text-xs font-medium text-indigo-600 hover:text-indigo-800">
+            <Link href="/calendar" className="text-xs font-medium text-accent hover:text-accent">
               Timetable →
             </Link>
           }
@@ -629,7 +629,7 @@ function StudentDashboard({ data, term }: { data: StudentBlock; term: TermLite |
           title="My conflict reports"
           description="Reports you submitted or confirmed that are still open."
           actions={
-            <Link href="/reports" className="text-xs font-medium text-indigo-600 hover:text-indigo-800">
+            <Link href="/reports" className="text-xs font-medium text-accent hover:text-accent">
               All reports →
             </Link>
           }
@@ -717,7 +717,7 @@ function StaffDashboard({ data, role }: { data: StaffBlock; role: "LECTURER" | "
           title="My offerings"
           description={isCoord ? "Offerings you teach or coordinate." : "Offerings assigned to you this term."}
           actions={
-            <Link href="/offerings" className="text-xs font-medium text-indigo-600 hover:text-indigo-800">
+            <Link href="/offerings" className="text-xs font-medium text-accent hover:text-accent">
               All offerings →
             </Link>
           }
@@ -734,7 +734,7 @@ function StaffDashboard({ data, role }: { data: StaffBlock; role: "LECTURER" | "
                 <li key={o.id}>
                   <Link
                     href={`/offerings/${o.id}`}
-                    className="block rounded-xl border border-slate-100 bg-slate-50/60 px-3 py-2.5 transition hover:border-indigo-200 hover:bg-indigo-50/50"
+                    className="block rounded-xl border border-slate-100 bg-slate-50/60 px-3 py-2.5 transition hover:border-accent-line hover:bg-accent-soft/50"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex min-w-0 items-center gap-2">
@@ -783,7 +783,7 @@ function StaffDashboard({ data, role }: { data: StaffBlock; role: "LECTURER" | "
             title="Workload hotspots"
             description="Upcoming deadlines that push enrolled students to medium or high workload."
             actions={
-              <Link href="/workload" className="text-xs font-medium text-indigo-600 hover:text-indigo-800">
+              <Link href="/workload" className="text-xs font-medium text-accent hover:text-accent">
                 Workload overview →
               </Link>
             }
@@ -807,7 +807,7 @@ function StaffDashboard({ data, role }: { data: StaffBlock; role: "LECTURER" | "
             title="Open conflict reports"
             description="Student-reported clashes in the offerings you can see."
             actions={
-              <Link href="/reports" className="text-xs font-medium text-indigo-600 hover:text-indigo-800">
+              <Link href="/reports" className="text-xs font-medium text-accent hover:text-accent">
                 All reports →
               </Link>
             }
@@ -887,7 +887,7 @@ function AdminDashboard({ data }: { data: AdminBlock }) {
           title="Timetable clashes in the active term"
           description="Published sessions that overlap and share students or a lecturer."
           actions={
-            <Link href="/admin/reports" className="text-xs font-medium text-indigo-600 hover:text-indigo-800">
+            <Link href="/admin/reports" className="text-xs font-medium text-accent hover:text-accent">
               Reports queue →
             </Link>
           }
@@ -912,7 +912,7 @@ function AdminDashboard({ data }: { data: AdminBlock }) {
             title="Workload hotspots"
             description="Upcoming deadlines affecting the most students."
             actions={
-              <Link href="/admin/workload" className="text-xs font-medium text-indigo-600 hover:text-indigo-800">
+              <Link href="/admin/workload" className="text-xs font-medium text-accent hover:text-accent">
                 Full overview →
               </Link>
             }
@@ -938,7 +938,7 @@ function AdminDashboard({ data }: { data: AdminBlock }) {
                 <Link
                   key={l.href}
                   href={l.href}
-                  className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium text-slate-700 transition hover:border-indigo-200 hover:bg-indigo-50/50 hover:text-indigo-700"
+                  className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium text-slate-700 transition hover:border-accent-line hover:bg-accent-soft/50 hover:text-accent"
                 >
                   <l.icon className="size-4 text-slate-400" aria-hidden />
                   {l.label}
@@ -954,7 +954,7 @@ function AdminDashboard({ data }: { data: AdminBlock }) {
           title="Open conflict reports"
           description="Student-submitted clashes awaiting a decision."
           actions={
-            <Link href="/admin/reports" className="text-xs font-medium text-indigo-600 hover:text-indigo-800">
+            <Link href="/admin/reports" className="text-xs font-medium text-accent hover:text-accent">
               Queue →
             </Link>
           }
@@ -966,7 +966,7 @@ function AdminDashboard({ data }: { data: AdminBlock }) {
           title="Recent overrides"
           description="Conflict or workload warnings that were overridden with a reason."
           actions={
-            <Link href="/admin/overrides" className="text-xs font-medium text-indigo-600 hover:text-indigo-800">
+            <Link href="/admin/overrides" className="text-xs font-medium text-accent hover:text-accent">
               All overrides →
             </Link>
           }
@@ -1005,7 +1005,7 @@ function AdminDashboard({ data }: { data: AdminBlock }) {
           title="Recent activity"
           description="Latest entries in the audit log."
           actions={
-            <Link href="/admin/audit" className="text-xs font-medium text-indigo-600 hover:text-indigo-800">
+            <Link href="/admin/audit" className="text-xs font-medium text-accent hover:text-accent">
               Audit log →
             </Link>
           }

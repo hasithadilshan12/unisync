@@ -207,7 +207,7 @@ export function ProgrammesView() {
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
                     <Link
                       href={`/admin/coordinators?programmeId=${p.id}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-600 hover:text-indigo-700 hover:underline"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-accent hover:text-accent hover:underline"
                     >
                       <UserCog className="size-3.5" aria-hidden /> Manage coordinators
                     </Link>
@@ -215,7 +215,7 @@ export function ProgrammesView() {
                       <Button
                         variant="ghost"
                         size="sm"
-                        className="text-rose-600 hover:bg-rose-50 hover:text-rose-700"
+                        className="text-danger hover:bg-danger-soft hover:text-danger"
                         onClick={() => setDeactivating(p)}
                       >
                         <PowerOff className="size-3.5" aria-hidden /> Deactivate

@@ -56,18 +56,18 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             key={t.id}
             role={t.kind === "error" ? "alert" : "status"}
             className={cn(
-              "animate-toast-in pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-2xl border bg-white/95 p-4 shadow-[0_20px_50px_-18px_rgba(15,23,42,0.35)] ring-1 ring-slate-900/5 backdrop-blur",
-              t.kind === "success" && "border-emerald-200",
-              t.kind === "error" && "border-rose-200",
-              t.kind === "info" && "border-indigo-200",
+              "animate-toast-in pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-2xl border bg-surface/95 p-4 shadow-[0_20px_50px_-18px_rgba(15,23,42,0.35)] ring-1 ring-slate-900/5 backdrop-blur",
+              t.kind === "success" && "border-success-line",
+              t.kind === "error" && "border-danger-line",
+              t.kind === "info" && "border-accent-line",
             )}
           >
             {t.kind === "success" ? (
-              <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-emerald-600" aria-hidden />
+              <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-success" aria-hidden />
             ) : t.kind === "error" ? (
-              <TriangleAlert className="mt-0.5 size-5 shrink-0 text-rose-600" aria-hidden />
+              <TriangleAlert className="mt-0.5 size-5 shrink-0 text-danger" aria-hidden />
             ) : (
-              <Info className="mt-0.5 size-5 shrink-0 text-indigo-600" aria-hidden />
+              <Info className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden />
             )}
             <div className="min-w-0 flex-1">
               <p className="text-sm font-semibold text-slate-900">{t.title}</p>

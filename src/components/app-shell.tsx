@@ -29,6 +29,7 @@ import { useApi, useInterval } from "@/lib/client-utils";
 import { cn } from "@/lib/cn";
 import { ROLE_LABELS } from "@/lib/constants";
 import { useToast } from "@/components/toast";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export type ShellUser = {
   id: string;
@@ -186,7 +187,7 @@ function NavList({
                       <span
                         className={cn(
                           "rounded-full px-1.5 py-0.5 text-[10px] leading-none font-semibold tabular-nums",
-                          active ? "bg-white/25 text-white" : "bg-rose-500 text-white",
+                          active ? "bg-surface/25 text-white" : "bg-rose-500 text-white",
                         )}
                       >
                         {unread > 99 ? "99+" : unread}
@@ -257,7 +258,7 @@ export function AppShell({ user, children }: { user: ShellUser; children: ReactN
   }
 
   const userCard = (
-    <div className="rounded-2xl border border-slate-200/80 bg-white p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+    <div className="rounded-2xl border border-slate-200/80 bg-surface p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
       <div className="flex items-center gap-2.5">
         <span
           className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-indigo-500 to-violet-600 text-xs font-semibold text-white shadow-sm shadow-indigo-600/25"
@@ -277,7 +278,7 @@ export function AppShell({ user, children }: { user: ShellUser; children: ReactN
         type="button"
         onClick={logout}
         disabled={loggingOut}
-        className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 disabled:opacity-60"
+        className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:border-danger-line hover:bg-danger-soft hover:text-danger disabled:opacity-60"
       >
         <LogOut className="size-3.5" aria-hidden />
         {loggingOut ? "Signing out…" : "Sign out"}
@@ -295,7 +296,7 @@ export function AppShell({ user, children }: { user: ShellUser; children: ReactN
       </a>
 
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[264px] flex-col border-r border-slate-200/70 bg-linear-to-b from-white via-white to-slate-50/90 backdrop-blur-xl lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[264px] flex-col border-r border-slate-200/70 bg-linear-to-b from-surface via-surface to-slate-50/90 backdrop-blur-xl lg:flex">
         <div className="border-b border-slate-100/80 px-3 py-3.5">
           <Brand />
         </div>
@@ -319,7 +320,7 @@ export function AppShell({ user, children }: { user: ShellUser; children: ReactN
             role="dialog"
             aria-modal="true"
             aria-label="Navigation menu"
-            className="animate-drawer-in absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col bg-white shadow-2xl"
+            className="animate-drawer-in absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col bg-surface shadow-2xl"
           >
             <div className="flex items-center justify-between border-b border-slate-100 px-3 py-3">
               <Brand />
@@ -347,7 +348,7 @@ export function AppShell({ user, children }: { user: ShellUser; children: ReactN
 
       {/* Content column */}
       <div className="flex min-h-dvh flex-col lg:pl-[264px]">
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-slate-200/70 bg-white/75 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-slate-200/70 bg-surface/75 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
           <div className="flex items-center gap-2 lg:hidden">
             <button
               type="button"
@@ -367,13 +368,14 @@ export function AppShell({ user, children }: { user: ShellUser; children: ReactN
           </div>
 
           <div className="hidden min-w-0 lg:block">
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1.5 text-xs font-medium text-slate-600 shadow-[0_1px_2px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/80">
+            <span className="inline-flex items-center gap-2 rounded-full bg-surface/80 px-3 py-1.5 text-xs font-medium text-slate-600 shadow-[0_1px_2px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/80">
               <span className="size-1.5 rounded-full bg-emerald-500" aria-hidden />
               {ROLE_LABELS[user.role] ?? user.role} workspace
             </span>
           </div>
 
           <div className="flex items-center gap-1.5">
+            <ThemeToggle />
             <Link
               href="/notifications"
               className="relative rounded-xl p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"
@@ -381,7 +383,7 @@ export function AppShell({ user, children }: { user: ShellUser; children: ReactN
             >
               <Bell className="size-5" aria-hidden />
               {unread > 0 ? (
-                <span className="absolute top-0.5 right-0.5 flex min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] leading-4 font-semibold text-white tabular-nums ring-2 ring-white">
+                <span className="absolute top-0.5 right-0.5 flex min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] leading-4 font-semibold text-white tabular-nums ring-2 ring-surface">
                   {unread > 99 ? "99+" : unread}
                 </span>
               ) : null}

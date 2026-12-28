@@ -47,9 +47,9 @@ import type { CalendarEvent, CalendarResponse, Role } from "@/types/api";
 const CalendarBoard = dynamic(() => import("./calendar-board"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-[520px] items-center justify-center rounded-2xl border border-slate-200 bg-white">
+    <div className="flex h-[520px] items-center justify-center rounded-2xl border border-slate-200 bg-surface">
       <div className="flex flex-col items-center gap-2 text-sm text-slate-500" role="status">
-        <RefreshCw className="size-5 animate-spin text-indigo-600" aria-hidden />
+        <RefreshCw className="size-5 animate-spin text-accent" aria-hidden />
         Loading calendar…
       </div>
     </div>
@@ -344,14 +344,14 @@ function Legend({ canSeeDrafts }: { canSeeDrafts: boolean }) {
       </span>
       {canSeeDrafts ? (
         <span className="inline-flex items-center gap-1.5">
-          <span className="size-2.5 rounded-sm border border-indigo-400 bg-indigo-100" aria-hidden /> Draft
+          <span className="size-2.5 rounded-sm border border-indigo-400 bg-accent-soft-strong" aria-hidden /> Draft
         </span>
       ) : null}
       <span className="inline-flex items-center gap-1.5">
         <span className="size-2.5 rounded-sm border border-slate-300 bg-slate-100" aria-hidden /> Cancelled
       </span>
       <span className="inline-flex items-center gap-1.5">
-        <span className="font-semibold text-indigo-700" aria-hidden>
+        <span className="font-semibold text-accent" aria-hidden>
           ↻
         </span>{" "}
         Rescheduled

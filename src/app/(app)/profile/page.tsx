@@ -226,7 +226,7 @@ export default function ProfilePage() {
           <SectionCard title="Account security" description="Passwords are stored as salted hashes and never shown.">
             <div className="space-y-3 text-sm text-slate-600">
               <p className="flex items-start gap-2">
-                <ShieldCheck className="mt-0.5 size-4 shrink-0 text-emerald-500" aria-hidden />
+                <ShieldCheck className="mt-0.5 size-4 shrink-0 text-success" aria-hidden />
                 <span>
                   Changing your password signs out your other sessions. Use at least 8 characters with a
                   letter and a number.

@@ -52,8 +52,10 @@ const onlyIssueShots = process.env.ALL_SHOTS !== "1";
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || "chrome", headless: true });
 const report = [];
 
+const colorScheme = process.env.COLOR_SCHEME === "dark" ? "dark" : "light";
+
 async function loginContext(email) {
-  const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, colorScheme });
   const res = await context.request.post(`${BASE}/api/v1/auth/login`, {
     data: { email, password: "Password@123" },
     headers: { Origin: BASE },

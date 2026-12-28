@@ -255,7 +255,7 @@ function OfferingCard({ offering, basePath }: { offering: OfferingListItem; base
   const router = useRouter();
   const readOnly = offering.isCoordinatorScoped && !offering.isLecturer;
   return (
-    <Card className="flex flex-col p-4 transition hover:border-indigo-200 hover:shadow-md">
+    <Card className="flex flex-col p-4 transition hover:border-accent-line hover:shadow-md">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
@@ -323,9 +323,9 @@ function MiniStat({
 }) {
   const toneClass =
     tone === "emerald"
-      ? "text-emerald-700"
+      ? "text-success"
       : tone === "amber"
-        ? "text-amber-700"
+        ? "text-warning"
         : "text-slate-800";
   return (
     <div className="rounded-lg bg-slate-50 px-1 py-1.5">

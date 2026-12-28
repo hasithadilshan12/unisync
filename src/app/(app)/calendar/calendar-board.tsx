@@ -21,13 +21,13 @@ function toFcEvent(ev: CalendarEvent): EventInput | null {
   let borderColor = isDeadline ? "#be123c" : "#4338ca";
   let textColor = "#ffffff";
   if (cancelled) {
-    backgroundColor = "#f1f5f9";
-    borderColor = "#cbd5e1";
-    textColor = "#64748b";
+    backgroundColor = "var(--ev-cancelled-bg)";
+    borderColor = "var(--ev-cancelled-border)";
+    textColor = "var(--ev-cancelled-text)";
   } else if (draft) {
-    backgroundColor = isDeadline ? "#fef3c7" : "#e0e7ff";
-    borderColor = isDeadline ? "#f59e0b" : "#6366f1";
-    textColor = isDeadline ? "#92400e" : "#3730a3";
+    backgroundColor = isDeadline ? "var(--ev-draft-deadline-bg)" : "var(--ev-draft-session-bg)";
+    borderColor = isDeadline ? "var(--ev-draft-deadline-border)" : "var(--ev-draft-session-border)";
+    textColor = isDeadline ? "var(--ev-draft-deadline-text)" : "var(--ev-draft-session-text)";
   }
 
   const prefix = `${ev.isRescheduled ? "↻ " : ""}${ev.courseCode} · `;

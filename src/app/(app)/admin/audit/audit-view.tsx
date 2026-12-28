@@ -109,7 +109,7 @@ function DetailsCell({ item }: { item: AuditLogItem }) {
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="text-xs font-medium text-indigo-600 hover:text-indigo-700 hover:underline"
+        className="text-xs font-medium text-accent hover:text-accent hover:underline"
       >
         {open ? "Hide details" : "View details"}
       </button>
@@ -288,7 +288,7 @@ export function AuditView() {
       ) : null}
 
       {!data && res.loading ? (
-        <div className="space-y-2 rounded-2xl border border-slate-200 bg-white p-4">
+        <div className="space-y-2 rounded-2xl border border-slate-200 bg-surface p-4">
           {Array.from({ length: 8 }).map((_, i) => (
             <Skeleton key={i} className="h-12 w-full" />
           ))}

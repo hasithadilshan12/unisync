@@ -205,9 +205,9 @@ export function NewReportDialog({
             </Field>
 
             {selectedA && selectedB && overlap > 0 ? (
-              <div className="rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-sm text-amber-900">
+              <div className="rounded-xl border border-warning-line bg-warning-soft p-3.5 text-sm text-warning">
                 <p className="flex items-start gap-2">
-                  <TriangleAlert className="mt-0.5 size-4 shrink-0 text-amber-600" aria-hidden />
+                  <TriangleAlert className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden />
                   <span>
                     <span className="font-semibold">{selectedA.courseCode}</span> “{selectedA.title}” and{" "}
                     <span className="font-semibold">{selectedB.courseCode}</span> “{selectedB.title}”

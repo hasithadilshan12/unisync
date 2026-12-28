@@ -497,20 +497,20 @@ export function ActivityFormDialog({
                 </span>
               </div>
               {checkError ? (
-                <p className="mt-2 text-xs font-medium text-rose-600" role="alert">
+                <p className="mt-2 text-xs font-medium text-danger" role="alert">
                   {checkError}
                 </p>
               ) : null}
               {checkResult ? (
                 checkResult.hasConflicts ? (
-                  <div className="mt-2.5 rounded-xl border border-amber-200 bg-amber-50 p-3">
-                    <p className="flex items-center gap-1.5 text-xs font-semibold text-amber-900">
-                      <TriangleAlert className="size-4 text-amber-600" aria-hidden />
+                  <div className="mt-2.5 rounded-xl border border-warning-line bg-warning-soft p-3">
+                    <p className="flex items-center gap-1.5 text-xs font-semibold text-warning">
+                      <TriangleAlert className="size-4 text-warning" aria-hidden />
                       {checkResult.conflictCount} clash{checkResult.conflictCount === 1 ? "" : "es"} with published
                       sessions ({checkResult.studentConflictCount} with shared students,{" "}
                       {checkResult.lecturerClashCount} lecturer)
                     </p>
-                    <ul className="mt-1.5 space-y-1 text-xs text-amber-900/90">
+                    <ul className="mt-1.5 space-y-1 text-xs text-warning/90">
                       {checkResult.conflicts.map((c: ConflictCheckItem) => (
                         <li key={`${c.activityId}-${c.kind}`}>
                           <span className="font-medium">{c.courseCode}</span> {c.title} ·{" "}
@@ -522,14 +522,14 @@ export function ActivityFormDialog({
                         </li>
                       ))}
                     </ul>
-                    <p className="mt-1.5 text-[11px] text-amber-800/80">
+                    <p className="mt-1.5 text-[11px] text-warning/80">
                       You can still save this as a draft. Publishing it will ask for an override reason or you
                       can pick a suggested slot.
                     </p>
                   </div>
                 ) : (
-                  <p className="mt-2.5 flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-800">
-                    <CheckCircle2 className="size-4 text-emerald-600" aria-hidden />
+                  <p className="mt-2.5 flex items-center gap-1.5 rounded-xl border border-success-line bg-success-soft px-3 py-2 text-xs font-medium text-success">
+                    <CheckCircle2 className="size-4 text-success" aria-hidden />
                     No clashes with published sessions at this time.
                   </p>
                 )

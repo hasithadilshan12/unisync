@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { api, ApiClientError } from "@/lib/api-client";
 import { Alert, Button, Field, Input } from "@/components/ui";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { APP_TAGLINE } from "@/lib/constants";
 
 const DEMO_ACCOUNTS = [
@@ -103,7 +104,7 @@ export function LoginForm({ nextPath, expired }: { nextPath: string; expired: bo
 
         <div className="relative">
           <div className="flex items-center gap-3">
-            <span className="flex size-11 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25 backdrop-blur">
+            <span className="flex size-11 items-center justify-center rounded-2xl bg-surface/15 ring-1 ring-white/25 backdrop-blur">
               <GraduationCap className="size-6" aria-hidden />
             </span>
             <div>
@@ -113,7 +114,7 @@ export function LoginForm({ nextPath, expired }: { nextPath: string; expired: bo
           </div>
 
           <div className="mt-16 max-w-lg">
-            <p className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-indigo-100 ring-1 ring-white/20">
+            <p className="inline-flex items-center gap-1.5 rounded-full bg-surface/10 px-3 py-1 text-xs font-medium text-indigo-100 ring-1 ring-white/20">
               <Sparkles className="size-3.5" aria-hidden /> Connect. Prevent. Balance.
             </p>
             <h1 className="mt-5 text-4xl leading-tight font-semibold tracking-tight xl:text-[2.75rem]">
@@ -125,7 +126,7 @@ export function LoginForm({ nextPath, expired }: { nextPath: string; expired: bo
           <ul className="mt-12 space-y-5">
             {HIGHLIGHTS.map((item) => (
               <li key={item.title} className="flex gap-3.5">
-                <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/15">
+                <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl bg-surface/10 ring-1 ring-white/15">
                   <item.icon className="size-4.5" aria-hidden />
                 </span>
                 <div>
@@ -144,7 +145,10 @@ export function LoginForm({ nextPath, expired }: { nextPath: string; expired: bo
 
       {/* Sign-in panel */}
       <main className="relative flex flex-1 items-center justify-center overflow-hidden px-4 py-10 sm:px-8">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-linear-to-b from-white/70 to-transparent" aria-hidden />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-linear-to-b from-surface/70 to-transparent dark:from-white/[0.04]" aria-hidden />
+        <div className="absolute top-4 right-4 z-10">
+          <ThemeToggle />
+        </div>
         <div className="relative w-full max-w-md">
           <div className="mb-8 flex items-center gap-3 lg:hidden">
             <span className="flex size-11 items-center justify-center rounded-2xl bg-linear-to-br from-indigo-500 to-violet-600 text-white shadow-lg shadow-indigo-600/25">
@@ -171,9 +175,9 @@ export function LoginForm({ nextPath, expired }: { nextPath: string; expired: bo
           {error ? (
             <div
               role="alert"
-              className="mt-5 flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-sm text-rose-800"
+              className="mt-5 flex items-start gap-2.5 rounded-xl border border-danger-line bg-danger-soft px-3.5 py-3 text-sm text-danger"
             >
-              <AlertCircle className="mt-0.5 size-4.5 shrink-0 text-rose-600" aria-hidden />
+              <AlertCircle className="mt-0.5 size-4.5 shrink-0 text-danger" aria-hidden />
               <span>{error}</span>
             </div>
           ) : null}
@@ -227,9 +231,9 @@ export function LoginForm({ nextPath, expired }: { nextPath: string; expired: bo
             </Button>
           </form>
 
-          <div className="mt-8 rounded-2xl border border-slate-200/80 bg-white/80 p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_32px_-20px_rgba(15,23,42,0.22)] backdrop-blur">
+          <div className="mt-8 rounded-2xl border border-slate-200/80 bg-surface/80 p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_32px_-20px_rgba(15,23,42,0.22)] backdrop-blur">
             <div className="flex items-center gap-2">
-              <Users className="size-4 text-indigo-600" aria-hidden />
+              <Users className="size-4 text-accent" aria-hidden />
               <p className="text-sm font-semibold text-slate-800">Demo accounts</p>
               <span className="ml-auto rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-500">
                 Password@123
@@ -244,9 +248,9 @@ export function LoginForm({ nextPath, expired }: { nextPath: string; expired: bo
                   key={acc.email}
                   type="button"
                   onClick={() => applyDemo(acc.email)}
-                  className="group rounded-xl border border-slate-200 bg-white px-3 py-2 text-left transition hover:border-indigo-300 hover:bg-indigo-50/60"
+                  className="group rounded-xl border border-slate-200 bg-surface px-3 py-2 text-left transition hover:border-accent-line hover:bg-accent-soft/60"
                 >
-                  <span className="block text-xs font-semibold text-slate-800 group-hover:text-indigo-700">
+                  <span className="block text-xs font-semibold text-slate-800 group-hover:text-accent">
                     {acc.label}
                   </span>
                   <span className="block truncate text-[11px] text-slate-500">{acc.email}</span>

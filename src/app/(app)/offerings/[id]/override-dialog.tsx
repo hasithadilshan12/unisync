@@ -67,7 +67,7 @@ function kindTone(kind: string): "amber" | "rose" | "violet" {
 
 function ConflictRow({ c }: { c: ConflictCheckItem }) {
   return (
-    <li className="rounded-xl border border-amber-200/80 bg-white p-3">
+    <li className="rounded-xl border border-warning-line/80 bg-surface p-3">
       <div className="flex flex-wrap items-center gap-2">
         <Badge tone="indigo">{c.courseCode}</Badge>
         <span className="text-sm font-semibold text-slate-900">{c.title}</span>
@@ -79,7 +79,7 @@ function ConflictRow({ c }: { c: ConflictCheckItem }) {
           <Clock className="size-3.5 text-slate-400" aria-hidden />
           {formatColomboDateRange(c.startAt, c.endAt)}
         </span>
-        <span className="font-semibold text-amber-700">
+        <span className="font-semibold text-warning">
           Overlaps by {formatMinutes(c.overlapMinutes)}
         </span>
         {c.kind !== "LECTURER" ? (
@@ -119,8 +119,8 @@ function WorkloadWarningBlock({
       className={cn(
         "rounded-xl border p-3.5 text-sm",
         warning.maxLevel === "HIGH"
-          ? "border-rose-200 bg-rose-50 text-rose-900"
-          : "border-amber-200 bg-amber-50 text-amber-900",
+          ? "border-danger-line bg-danger-soft text-danger"
+          : "border-warning-line bg-warning-soft text-warning",
       )}
     >
       <p className="font-semibold">
@@ -275,7 +275,7 @@ export function OverridePanel({
           </p>
           <ul className="space-y-2">
             {instances.map((inst) => (
-              <li key={inst.activityId} className="rounded-xl border border-amber-200/80 bg-white p-3">
+              <li key={inst.activityId} className="rounded-xl border border-warning-line/80 bg-surface p-3">
                 <p className="text-sm font-semibold text-slate-900">{inst.title}</p>
                 <p className="mt-0.5 text-xs text-slate-600">
                   {formatColomboDateRange(inst.startAt, inst.endAt)} · {inst.conflicts.length} clashing
@@ -284,9 +284,9 @@ export function OverridePanel({
                 <ul className="mt-1.5 space-y-1 text-xs text-slate-600">
                   {inst.conflicts.map((c) => (
                     <li key={`${c.activityId}-${c.kind}`} className="flex flex-wrap items-center gap-x-2">
-                      <span className="font-medium text-indigo-700">{c.courseCode}</span>
+                      <span className="font-medium text-accent">{c.courseCode}</span>
                       <span>{c.title}</span>
-                      <span className="text-amber-700">overlap {formatMinutes(c.overlapMinutes)}</span>
+                      <span className="text-warning">overlap {formatMinutes(c.overlapMinutes)}</span>
                       <span className="text-slate-400">·</span>
                       <span>
                         {c.kind === "LECTURER"
@@ -338,7 +338,7 @@ export function OverridePanel({
             <div className="mt-3">
               {sugBusy ? (
                 <p className="flex items-center gap-2 text-sm text-slate-500" role="status">
-                  <RefreshCw className="size-4 animate-spin text-indigo-500" aria-hidden /> Looking for
+                  <RefreshCw className="size-4 animate-spin text-accent" aria-hidden /> Looking for
                   better times…
                 </p>
               ) : sugError ? (
@@ -361,8 +361,8 @@ export function OverridePanel({
                       <li
                         key={s.startAt}
                         className={cn(
-                          "flex flex-wrap items-center justify-between gap-2 rounded-lg border bg-white px-3 py-2",
-                          s.clear ? "border-emerald-200" : "border-amber-200",
+                          "flex flex-wrap items-center justify-between gap-2 rounded-lg border bg-surface px-3 py-2",
+                          s.clear ? "border-success-line" : "border-warning-line",
                         )}
                       >
                         <div className="min-w-0">
@@ -402,8 +402,8 @@ export function OverridePanel({
                       <li
                         key={s.dueAt}
                         className={cn(
-                          "flex flex-wrap items-center justify-between gap-2 rounded-lg border bg-white px-3 py-2",
-                          s.clear ? "border-emerald-200" : "border-amber-200",
+                          "flex flex-wrap items-center justify-between gap-2 rounded-lg border bg-surface px-3 py-2",
+                          s.clear ? "border-success-line" : "border-warning-line",
                         )}
                       >
                         <div className="min-w-0">
@@ -447,7 +447,7 @@ export function OverridePanel({
 
       {error ? <Alert tone="danger">{error}</Alert> : null}
 
-      <div className="rounded-xl border border-slate-200 bg-white p-3.5">
+      <div className="rounded-xl border border-slate-200 bg-surface p-3.5">
         <Field
           label="Override reason"
           htmlFor="override-reason"
@@ -475,7 +475,7 @@ export function OverridePanel({
         </Field>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
           <p className="text-xs text-slate-500">
-            <ShieldAlert className="mr-1 inline size-3.5 text-amber-500" aria-hidden />
+            <ShieldAlert className="mr-1 inline size-3.5 text-warning" aria-hidden />
             Continue only if the clash is acceptable or cannot be avoided.
           </p>
           <Button

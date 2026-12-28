@@ -328,12 +328,12 @@ function OverrideCard({ o, workspaceBase }: { o: OverrideItem; workspaceBase: st
           {isConflict ? (
             <>
               <ArrowLeftRight className="hidden size-4 lg:block" aria-hidden />
-              <span className="text-[11px] font-semibold tracking-wide text-amber-700 uppercase lg:hidden">
+              <span className="text-[11px] font-semibold tracking-wide text-warning uppercase lg:hidden">
                 overlaps with
               </span>
             </>
           ) : (
-            <span className="px-2 text-center text-[11px] font-semibold tracking-wide text-violet-700 uppercase">
+            <span className="px-2 text-center text-[11px] font-semibold tracking-wide text-accent uppercase">
               workload warning
             </span>
           )}
@@ -341,7 +341,7 @@ function OverrideCard({ o, workspaceBase }: { o: OverrideItem; workspaceBase: st
         {isConflict ? (
           <ActivitySide label="Conflicting published session" a={b} workspaceBase={workspaceBase} />
         ) : (
-          <div className="rounded-xl border border-violet-200/80 bg-violet-50/60 p-3 text-xs leading-relaxed text-violet-900">
+          <div className="rounded-xl border border-accent-line/80 bg-accent-soft/60 p-3 text-xs leading-relaxed text-accent">
             <p className="font-semibold">Why this was flagged</p>
             <p className="mt-1">
               Publishing or moving this deadline would have pushed enrolled students to a medium or high workload
@@ -394,7 +394,7 @@ function ActivitySide({
     );
   }
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-3">
+    <div className="rounded-xl border border-slate-200 bg-surface p-3">
       <p className="text-[11px] font-semibold tracking-wide text-slate-400 uppercase">{label}</p>
       <div className="mt-1 flex flex-wrap items-center gap-1.5">
         <Badge tone="indigo">{a.courseCode}</Badge>
@@ -411,7 +411,7 @@ function ActivitySide({
       </p>
       <Link
         href={`${workspaceBase}/${a.offeringId}?activity=${a.id}`}
-        className="mt-2 inline-flex text-xs font-medium text-indigo-600 hover:text-indigo-700 hover:underline"
+        className="mt-2 inline-flex text-xs font-medium text-accent hover:text-accent hover:underline"
       >
         Open in offering workspace →
       </Link>

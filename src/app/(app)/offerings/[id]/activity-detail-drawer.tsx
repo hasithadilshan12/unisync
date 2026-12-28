@@ -406,16 +406,16 @@ export function ActivityDetailDrawer({
             ) : null}
 
             {activity.isRescheduled && detail.previousSchedule ? (
-              <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3.5 text-sm text-amber-950">
+              <div className="rounded-xl border border-warning-line bg-warning-soft/70 p-3.5 text-sm text-warning">
                 <p className="flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase">
                   <CalendarClock className="size-3.5" aria-hidden /> Rescheduled â€” what changed
                 </p>
                 <dl className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
                   <div>
-                    <dt className="text-xs font-medium text-amber-800/80">
+                    <dt className="text-xs font-medium text-warning/80">
                       Was {activity.schedulingKind === "SESSION" ? "scheduled" : "due"}
                     </dt>
-                    <dd className="mt-0.5 line-through decoration-amber-700/40">
+                    <dd className="mt-0.5 line-through decoration-warning/40">
                       {activity.schedulingKind === "SESSION"
                         ? formatColomboDateRange(
                             detail.previousSchedule.oldStartAt ?? "",
@@ -424,11 +424,11 @@ export function ActivityDetailDrawer({
                         : fmtDateTime(detail.previousSchedule.oldDueAt)}
                     </dd>
                     {detail.previousSchedule.oldLocation ? (
-                      <dd className="text-xs text-amber-800/80">at {detail.previousSchedule.oldLocation}</dd>
+                      <dd className="text-xs text-warning/80">at {detail.previousSchedule.oldLocation}</dd>
                     ) : null}
                   </div>
                   <div>
-                    <dt className="text-xs font-medium text-amber-800/80">
+                    <dt className="text-xs font-medium text-warning/80">
                       Now {activity.schedulingKind === "SESSION" ? "scheduled" : "due"}
                     </dt>
                     <dd className="mt-0.5 font-semibold">
@@ -437,16 +437,16 @@ export function ActivityDetailDrawer({
                         : fmtDateTime(activity.dueAt)}
                     </dd>
                     {activity.location ? (
-                      <dd className="text-xs text-amber-800/80">at {activity.location}</dd>
+                      <dd className="text-xs text-warning/80">at {activity.location}</dd>
                     ) : null}
                   </div>
                 </dl>
                 {detail.previousSchedule.reason ? (
-                  <p className="mt-2 border-t border-amber-200/80 pt-2 text-xs">
+                  <p className="mt-2 border-t border-warning-line/80 pt-2 text-xs">
                     <span className="font-semibold">Reason:</span> {detail.previousSchedule.reason}
                   </p>
                 ) : null}
-                <p className="mt-1 text-[11px] text-amber-800/70">
+                <p className="mt-1 text-[11px] text-warning/70">
                   Changed {formatColomboDateTime(detail.previousSchedule.changedAt)} by{" "}
                   {detail.previousSchedule.changedByName}
                 </p>
@@ -464,7 +464,7 @@ export function ActivityDetailDrawer({
               <h3 className="mb-2 text-xs font-semibold tracking-wide text-slate-500 uppercase">
                 {activity.schedulingKind === "SESSION" ? "Session details" : "Deadline details"}
               </h3>
-              <dl className="grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-white p-4 text-sm sm:grid-cols-2">
+              <dl className="grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-surface p-4 text-sm sm:grid-cols-2">
                 {activity.schedulingKind === "SESSION" ? (
                   <>
                     <div className="sm:col-span-2">
@@ -533,7 +533,7 @@ export function ActivityDetailDrawer({
                   ) : null}
                   <a
                     href={`/calendar?event=${activity.id}`}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-700 hover:underline"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-accent hover:text-accent hover:underline"
                   >
                     Open term calendar <ArrowRight className="size-3.5" aria-hidden />
                   </a>
@@ -669,7 +669,7 @@ function HistoryEntry({ entry }: { entry: ActivityHistoryItem }) {
     <li className="relative">
       <span
         className={cn(
-          "absolute top-1.5 -left-[21.5px] size-2.5 rounded-full ring-4 ring-white",
+          "absolute top-1.5 -left-[21.5px] size-2.5 rounded-full ring-4 ring-surface",
           tone === "emerald"
             ? "bg-emerald-500"
             : tone === "amber"

@@ -7,6 +7,7 @@ import { ArrowLeft, Eye, EyeOff, GraduationCap, KeyRound, Lock, ShieldCheck } fr
 import { api, ApiClientError } from "@/lib/api-client";
 import { Alert, Button, Card, Field, Input } from "@/components/ui";
 import { useToast } from "@/components/toast";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 function policyHint(password: string): string | null {
   if (password.length < 8) return "Use at least 8 characters.";
@@ -75,7 +76,10 @@ export function ChangePasswordForm({
   }
 
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center bg-linear-to-b from-indigo-50/70 via-slate-50 to-slate-100 px-4 py-10">
+    <div className="flex min-h-dvh flex-col items-center justify-center bg-linear-to-b from-accent-soft/70 via-slate-50 to-slate-100 px-4 py-10">
+      <div className="absolute top-4 right-4 z-10">
+        <ThemeToggle />
+      </div>
       <div className="w-full max-w-md">
         <div className="mb-6 flex items-center justify-center gap-3">
           <span className="flex size-11 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-lg shadow-indigo-600/25">
@@ -89,7 +93,7 @@ export function ChangePasswordForm({
 
         <Card className="p-6 sm:p-7">
           <div className="flex items-start gap-3">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 ring-1 ring-indigo-100">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent ring-1 ring-accent-line">
               <KeyRound className="size-5" aria-hidden />
             </span>
             <div>
@@ -155,7 +159,7 @@ export function ChangePasswordForm({
               htmlFor="cp-new"
               error={errors.newPassword?.[0] ?? (hint ?? undefined)}
               hint={
-                <span className={hint ? "text-amber-700" : "text-slate-500"}>
+                <span className={hint ? "text-warning" : "text-slate-500"}>
                   At least 8 characters with at least one letter and one number.
                 </span>
               }
@@ -200,7 +204,7 @@ export function ChangePasswordForm({
           <div className="mt-5 text-center">
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-indigo-700"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-accent"
             >
               <ArrowLeft className="size-4" aria-hidden /> Back to dashboard
             </Link>

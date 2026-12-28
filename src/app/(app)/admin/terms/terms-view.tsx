@@ -146,7 +146,7 @@ export function TermsView() {
                   </thead>
                   <tbody>
                     {terms.map((t) => (
-                      <tr key={t.id} className={t.isActive ? "bg-emerald-50/40" : undefined}>
+                      <tr key={t.id} className={t.isActive ? "bg-success-soft/40" : undefined}>
                         <td className={`${tdClass} font-semibold text-slate-900`}>{t.name}</td>
                         <td className={`${tdClass} tabular-nums`}>{t.startDate}</td>
                         <td className={`${tdClass} tabular-nums`}>{t.endDate}</td>

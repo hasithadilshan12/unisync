@@ -236,7 +236,7 @@ export function CoordinatorsView() {
                         {rows.map((c) => (
                           <li
                             key={c.id}
-                            className="flex items-start justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2"
+                            className="flex items-start justify-between gap-2 rounded-xl border border-slate-200 bg-surface px-3 py-2"
                           >
                             <div className="min-w-0">
                               <p className="truncate text-sm font-medium text-slate-900">{c.fullName}</p>
@@ -250,7 +250,7 @@ export function CoordinatorsView() {
                             <Button
                               variant="ghost"
                               size="sm"
-                              className="shrink-0 text-rose-600 hover:bg-rose-50 hover:text-rose-700"
+                              className="shrink-0 text-danger hover:bg-danger-soft hover:text-danger"
                               onClick={() => {
                                 setRemoveError(null);
                                 setRemoveTarget({ programme: p, coordinator: c });
@@ -337,7 +337,7 @@ export function CoordinatorsView() {
           {availableForAdd.length > 0 ? (
             <p className="text-xs text-slate-500">
               Need someone who is not listed? They must have an active Coordinator account —{" "}
-              <Link href="/admin/users" className="font-medium text-indigo-600 hover:underline">
+              <Link href="/admin/users" className="font-medium text-accent hover:underline">
                 open Users
               </Link>
               .
@@ -357,7 +357,7 @@ export function CoordinatorsView() {
             <strong>{removeTarget?.programme.code}</strong>. They keep their Coordinator account and any other
             programmes they coordinate, and remain a lecturer on offerings they teach.
             {removeError ? (
-              <span className="mt-2 block rounded-lg bg-rose-50 px-2.5 py-2 text-xs font-medium text-rose-700">
+              <span className="mt-2 block rounded-lg bg-danger-soft px-2.5 py-2 text-xs font-medium text-danger">
                 {removeError}
               </span>
             ) : null}

@@ -267,7 +267,7 @@ export function SettingsView() {
         description="Tune when UniSync warns about deadline concentration and where it suggests alternative sessions and deadline dates. Rules apply per term — the active term's rules are used for new checks and suggestions."
       />
 
-      <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xs sm:flex-row sm:items-end sm:justify-between">
+      <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-surface p-3.5 shadow-xs sm:flex-row sm:items-end sm:justify-between">
         <Field label="Term" htmlFor="settings-term" className="sm:max-w-xs" hint="Each term keeps its own rules.">
           <Select
             id="settings-term"
@@ -346,7 +346,7 @@ export function SettingsView() {
           <SectionCard
             title={
               <span className="inline-flex items-center gap-2">
-                <Gauge className="size-4 text-indigo-500" aria-hidden /> Deadline workload thresholds
+                <Gauge className="size-4 text-accent" aria-hidden /> Deadline workload thresholds
               </span>
             }
             description="For every student, UniSync adds up the estimated effort of published deadlines and counts how many fall in the window from any given day. When publishing or moving a deadline would reach a threshold, the lecturer sees a plain-language warning and must either pick a clearer date or give an override reason."
@@ -497,7 +497,7 @@ export function SettingsView() {
           <SectionCard
             title={
               <span className="inline-flex items-center gap-2">
-                <Clock className="size-4 text-indigo-500" aria-hidden /> Alternative slot suggestions
+                <Clock className="size-4 text-accent" aria-hidden /> Alternative slot suggestions
               </span>
             }
             description="When a session clashes or workload is too high, UniSync proposes the clearest nearby slots. These settings control the search: how many days ahead it looks, and which times of day and weekdays are acceptable."
@@ -575,7 +575,7 @@ export function SettingsView() {
                         "inline-flex h-9 min-w-14 items-center justify-center gap-1 rounded-lg border px-3 text-sm font-medium transition-colors",
                         on
                           ? "border-indigo-600 bg-indigo-600 text-white shadow-sm"
-                          : "border-slate-300 bg-white text-slate-600 hover:bg-slate-50",
+                          : "border-slate-300 bg-surface text-slate-600 hover:bg-slate-50",
                       )}
                     >
                       {on ? <span aria-hidden>✓</span> : null}
@@ -598,7 +598,7 @@ export function SettingsView() {
             </div>
           </SectionCard>
 
-          <div className="sticky bottom-3 z-10 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white/95 p-3 shadow-lg shadow-slate-900/5 backdrop-blur">
+          <div className="sticky bottom-3 z-10 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-surface/95 p-3 shadow-lg shadow-black/5 backdrop-blur">
             <div className="flex items-center gap-2 text-xs">
               {dirty ? (
                 <Badge tone="amber" icon={TriangleAlert}>

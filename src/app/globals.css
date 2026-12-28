@@ -1,12 +1,116 @@
 @import "tailwindcss";
 
+/* Class-based dark theme: <html class="dark"> (set before paint in layout.tsx). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Semantic surface + tone tokens. Values live on :root / html.dark below,
+     so a single class flip re-themes every component. */
+  --color-surface: var(--surface);
+
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-soft-strong: var(--accent-soft-strong);
+  --color-accent-line: var(--accent-line);
+
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-soft-strong: var(--danger-soft-strong);
+  --color-danger-line: var(--danger-line);
+
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-soft-strong: var(--success-soft-strong);
+  --color-success-line: var(--success-line);
+
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-soft-strong: var(--warning-soft-strong);
+  --color-warning-line: var(--warning-line);
+
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-info-soft-strong: var(--info-soft-strong);
+  --color-info-line: var(--info-line);
 }
 
 :root {
   color-scheme: light;
+
+  --surface: #ffffff;
+
+  --accent: #4f46e5;
+  --accent-soft: #eef2ff;
+  --accent-soft-strong: #e0e7ff;
+  --accent-line: #c7d2fe;
+
+  --danger: #e11d48;
+  --danger-soft: #fff1f2;
+  --danger-soft-strong: #ffe4e6;
+  --danger-line: #fecdd3;
+
+  --success: #059669;
+  --success-soft: #ecfdf5;
+  --success-soft-strong: #d1fae5;
+  --success-line: #a7f3d0;
+
+  --warning: #b45309;
+  --warning-soft: #fffbeb;
+  --warning-soft-strong: #fef3c7;
+  --warning-line: #fde68a;
+
+  --info: #0369a1;
+  --info-soft: #f0f9ff;
+  --info-soft-strong: #e0f2fe;
+  --info-line: #bae6fd;
+}
+
+html.dark {
+  color-scheme: dark;
+
+  --surface: #0f1729;
+
+  --accent: #a5b4fc;
+  --accent-soft: #1b2547;
+  --accent-soft-strong: #253161;
+  --accent-line: #36457c;
+
+  --danger: #fda4af;
+  --danger-soft: #3b1a29;
+  --danger-soft-strong: #4e2033;
+  --danger-line: #703349;
+
+  --success: #6ee7b7;
+  --success-soft: #0f2f2a;
+  --success-soft-strong: #154038;
+  --success-line: #1f5c4d;
+
+  --warning: #fcd34d;
+  --warning-soft: #33270f;
+  --warning-soft-strong: #443411;
+  --warning-line: #6b521e;
+
+  --info: #7dd3fc;
+  --info-soft: #11293c;
+  --info-soft-strong: #173850;
+  --info-line: #235271;
+
+  /* Inverted neutral scale: light-mode text/borders/soft panels become
+     readable light-on-dark values. Solid mid-tones (indigo/rose/emerald/
+     amber/sky 500+) and brand gradients are intentionally left untouched. */
+  --color-slate-50: #16213a;
+  --color-slate-100: #1b2844;
+  --color-slate-200: #2a3857;
+  --color-slate-300: #44547a;
+  --color-slate-400: #8796b3;
+  --color-slate-500: #9fadc7;
+  --color-slate-600: #b9c5db;
+  --color-slate-700: #cdd7e8;
+  --color-slate-800: #e0e7f3;
+  --color-slate-900: #f3f6fc;
 }
 
 html {
@@ -26,6 +130,14 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+html.dark body {
+  background-color: #070b16;
+  background-image:
+    radial-gradient(1100px 520px at 88% -10%, rgba(99, 102, 241, 0.16), transparent 60%),
+    radial-gradient(900px 480px at -8% 0%, rgba(14, 165, 233, 0.1), transparent 55%);
+  color: #f3f6fc;
+}
+
 /* Modern chevron for native <select> controls */
 .select-chevron {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2364748b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
@@ -33,15 +145,25 @@ body {
   background-position: right 0.65rem center;
   background-size: 1rem 1rem;
 }
+html.dark .select-chevron {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2394a3b8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
+}
 
 ::selection {
   background-color: #c7d2fe;
   color: #1e1b4b;
 }
+html.dark ::selection {
+  background-color: #4338ca;
+  color: #eef2ff;
+}
 
 :focus-visible {
   outline: 2px solid #4f46e5;
   outline-offset: 2px;
+}
+html.dark :focus-visible {
+  outline-color: #a5b4fc;
 }
 
 /* Subtle page background texture for auth / hero areas */
@@ -64,6 +186,12 @@ body {
 .thin-scroll::-webkit-scrollbar-thumb {
   background-color: #cbd5e1;
   border-radius: 9999px;
+}
+html.dark .thin-scroll {
+  scrollbar-color: #33415f transparent;
+}
+html.dark .thin-scroll::-webkit-scrollbar-thumb {
+  background-color: #33415f;
 }
 
 /* Dialog / drawer entrance animations */
@@ -212,4 +340,58 @@ body {
 }
 .fc .fc-event {
   cursor: pointer;
+}
+
+/* Event colour tokens (draft / cancelled chips) — inline FullCalendar colours
+   reference these so they can flip with the theme. */
+.unisync-calendar {
+  --ev-cancelled-bg: #f1f5f9;
+  --ev-cancelled-border: #cbd5e1;
+  --ev-cancelled-text: #64748b;
+  --ev-draft-session-bg: #e0e7ff;
+  --ev-draft-session-border: #6366f1;
+  --ev-draft-session-text: #3730a3;
+  --ev-draft-deadline-bg: #fef3c7;
+  --ev-draft-deadline-border: #f59e0b;
+  --ev-draft-deadline-text: #92400e;
+}
+html.dark .unisync-calendar {
+  --ev-cancelled-bg: #1b2844;
+  --ev-cancelled-border: #44547a;
+  --ev-cancelled-text: #9fadc7;
+  --ev-draft-session-bg: #253161;
+  --ev-draft-session-border: #818cf8;
+  --ev-draft-session-text: #e0e7ff;
+  --ev-draft-deadline-bg: #443411;
+  --ev-draft-deadline-border: #f59e0b;
+  --ev-draft-deadline-text: #fcd34d;
+}
+
+/* FullCalendar — dark theme */
+html.dark .fc {
+  --fc-border-color: #2a3857;
+  --fc-today-bg-color: rgba(99, 102, 241, 0.16);
+  --fc-neutral-bg-color: #16213a;
+  --fc-page-bg-color: #0f1729;
+}
+html.dark .fc .fc-toolbar-title {
+  color: #f3f6fc;
+}
+html.dark .fc .fc-col-header-cell-cushion,
+html.dark .fc .fc-daygrid-day-number {
+  color: #cdd7e8;
+}
+html.dark .fc .fc-list-event:hover td {
+  background-color: rgba(99, 102, 241, 0.14);
+}
+html.dark .fc .fc-list-day-cushion {
+  background-color: #16213a;
+}
+html.dark .fc .fc-daygrid-day.fc-day-today {
+  background-color: var(--fc-today-bg-color);
+}
+html.dark .fc .fc-event.unisync-fc-rescheduled {
+  box-shadow:
+    0 0 0 2px #0f1729,
+    0 0 0 4px #fbbf24;
 }
