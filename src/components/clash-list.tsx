@@ -108,7 +108,7 @@ export function ClashPairCard({
           <summary className="cursor-pointer list-none font-medium text-indigo-600 hover:text-indigo-800">
             View affected students ({pair.affectedStudents.length})
           </summary>
-          <ul className="mt-2 grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-2 grid grid-cols-1 gap-1 sm:grid-cols-2 lg:grid-cols-3">
             {pair.affectedStudents.map((s) => (
               <li key={s.id} className="rounded-lg bg-slate-50 px-2.5 py-1.5">
                 <span className="font-medium text-slate-800">{s.fullName}</span>

@@ -109,7 +109,7 @@ export function OfferingsView({
       />
 
       <Card className="mb-4 p-3.5">
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:items-end">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:items-end">
           <Field label="Search" htmlFor="off-search" className="lg:col-span-2">
             <SearchInput
               value={searchInput}
@@ -169,7 +169,7 @@ export function OfferingsView({
       {res.error && !data ? <ErrorState message={res.error.message} onRetry={res.reload} /> : null}
 
       {!data && res.loading ? (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {Array.from({ length: 6 }).map((_, i) => (
             <Skeleton key={i} className="h-52 rounded-2xl" />
           ))}
@@ -217,7 +217,7 @@ export function OfferingsView({
             <>
               <div
                 className={cn(
-                  "grid gap-4 transition-opacity md:grid-cols-2 xl:grid-cols-3",
+                  "grid grid-cols-1 gap-4 transition-opacity md:grid-cols-2 xl:grid-cols-3",
                   res.loading && "opacity-60",
                 )}
                 aria-busy={res.loading}
@@ -467,7 +467,7 @@ function CreateOfferingDialog({
                 No active courses exist yet. Create courses first.
               </Alert>
             ) : null}
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field label="Term" htmlFor="new-off-term" error={errors.termId?.[0]} required>
                 <Select
                   id="new-off-term"
@@ -508,7 +508,7 @@ function CreateOfferingDialog({
               {lecturers.length === 0 ? (
                 <p className="text-sm text-slate-500">No active lecturers available yet.</p>
               ) : (
-                <div className="thin-scroll grid max-h-48 gap-1.5 overflow-y-auto rounded-xl border border-slate-200 p-2 sm:grid-cols-2">
+                <div className="thin-scroll grid grid-cols-1 max-h-48 gap-1.5 overflow-y-auto rounded-xl border border-slate-200 p-2 sm:grid-cols-2">
                   {lecturers.map((l) => (
                     <Checkbox
                       key={l.id}

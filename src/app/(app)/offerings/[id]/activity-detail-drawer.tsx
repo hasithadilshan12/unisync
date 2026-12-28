@@ -410,7 +410,7 @@ export function ActivityDetailDrawer({
                 <p className="flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase">
                   <CalendarClock className="size-3.5" aria-hidden /> Rescheduled â€” what changed
                 </p>
-                <dl className="mt-2 grid gap-2 sm:grid-cols-2">
+                <dl className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
                   <div>
                     <dt className="text-xs font-medium text-amber-800/80">
                       Was {activity.schedulingKind === "SESSION" ? "scheduled" : "due"}
@@ -464,7 +464,7 @@ export function ActivityDetailDrawer({
               <h3 className="mb-2 text-xs font-semibold tracking-wide text-slate-500 uppercase">
                 {activity.schedulingKind === "SESSION" ? "Session details" : "Deadline details"}
               </h3>
-              <dl className="grid gap-3 rounded-xl border border-slate-200 bg-white p-4 text-sm sm:grid-cols-2">
+              <dl className="grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-white p-4 text-sm sm:grid-cols-2">
                 {activity.schedulingKind === "SESSION" ? (
                   <>
                     <div className="sm:col-span-2">

@@ -222,7 +222,7 @@ export function UserFormDialog({
         noValidate
       >
         {formError ? <Alert tone="danger">{formError}</Alert> : null}
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field label="Full name" htmlFor="user-fullname" error={errors.fullName ?? undefined} required>
             <Input
               id="user-fullname"
@@ -254,7 +254,7 @@ export function UserFormDialog({
           </Field>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field
             label="Role"
             htmlFor="user-role"
@@ -297,7 +297,7 @@ export function UserFormDialog({
         </div>
 
         {isStudent ? (
-          <div className="grid gap-4 rounded-xl border border-sky-200 bg-sky-50/60 p-3.5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 rounded-xl border border-sky-200 bg-sky-50/60 p-3.5 sm:grid-cols-2">
             <Field
               label="Registration number"
               htmlFor="user-reg"
@@ -715,7 +715,7 @@ export function UserDetailDrawer({
             ) : null}
           </div>
 
-          <dl className="grid gap-3 rounded-xl border border-slate-200 bg-white p-4 text-sm sm:grid-cols-2">
+          <dl className="grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-white p-4 text-sm sm:grid-cols-2">
             <div>
               <dt className="flex items-center gap-1.5 text-xs text-slate-500">
                 <Mail className="size-3.5" aria-hidden /> Email

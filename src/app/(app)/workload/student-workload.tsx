@@ -102,7 +102,7 @@ function WeekChart({
 
 function Thresholds({ rules }: { rules: RulesSummary }) {
   return (
-    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
       <div className="rounded-xl border border-emerald-100 bg-emerald-50/60 p-3">
         <p className="flex items-center gap-1.5 text-sm font-semibold text-emerald-800">
           <CheckCircle2 className="size-4" aria-hidden /> Balanced
@@ -165,7 +165,7 @@ export function StudentWorkload() {
     return (
       <div className="space-y-4">
         <Skeleton className="h-9 w-56" />
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <Skeleton className="h-28 rounded-2xl" />
           <Skeleton className="h-28 rounded-2xl" />
           <Skeleton className="h-28 rounded-2xl" />
@@ -216,7 +216,7 @@ export function StudentWorkload() {
           {res.error ? <Alert tone="danger">Could not refresh: {res.error.message}</Alert> : null}
 
           {/* Current status */}
-          <div className="grid gap-4 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
             <Card
               className={cn(
                 "p-5 lg:col-span-2",
@@ -350,7 +350,7 @@ export function StudentWorkload() {
                     {week.deadlines.length === 0 ? (
                       <p className="mt-3 text-sm text-slate-500">No deadlines fall in this week.</p>
                     ) : (
-                      <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                      <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                         {week.deadlines.map((d) => (
                           <li
                             key={d.id}

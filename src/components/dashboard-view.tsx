@@ -249,12 +249,12 @@ function DashboardSkeleton() {
         <Skeleton className="h-8 w-52" />
         <Skeleton className="h-4 w-96 max-w-full" />
       </div>
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {Array.from({ length: 4 }).map((_, i) => (
           <Skeleton key={i} className="h-24 rounded-2xl" />
         ))}
       </div>
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
         <Skeleton className="h-80 rounded-2xl lg:col-span-2" />
         <Skeleton className="h-80 rounded-2xl" />
       </div>
@@ -452,7 +452,7 @@ function StudentDashboard({ data, term }: { data: StudentBlock; term: TermLite |
 
   return (
     <>
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           label="Current workload"
           value={current ? <LevelBadge level={current.level} /> : "—"}
@@ -487,7 +487,7 @@ function StudentDashboard({ data, term }: { data: StudentBlock; term: TermLite |
         />
       </div>
 
-      <div className="mt-5 grid gap-5 lg:grid-cols-3">
+      <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-3">
         <SectionCard
           className="lg:col-span-2"
           title="Coming up in the next 7 days"
@@ -591,7 +591,7 @@ function StudentDashboard({ data, term }: { data: StudentBlock; term: TermLite |
         </div>
       </div>
 
-      <div className="mt-5 grid gap-5 lg:grid-cols-2">
+      <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2">
         <SectionCard
           title="My courses this term"
           description={term ? term.name : undefined}
@@ -608,7 +608,7 @@ function StudentDashboard({ data, term }: { data: StudentBlock; term: TermLite |
               description="The academic office adds enrolments for each term. Check back after enrolment is imported."
             />
           ) : (
-            <ul className="grid gap-2.5 sm:grid-cols-2">
+            <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {data.enrolledOfferings.map((o) => (
                 <li key={o.offeringId} className="rounded-xl border border-slate-100 bg-slate-50/60 p-3">
                   <div className="flex items-center gap-2">
@@ -659,7 +659,7 @@ function StaffDashboard({ data, role }: { data: StaffBlock; role: "LECTURER" | "
         </Alert>
       ) : null}
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           label={isCoord ? "Visible offerings" : "My offerings"}
           value={isCoord ? data.totals.offerings : data.totals.ownOfferings}
@@ -694,7 +694,7 @@ function StaffDashboard({ data, role }: { data: StaffBlock; role: "LECTURER" | "
         />
       </div>
 
-      <div className="mt-5 grid gap-5 lg:grid-cols-3">
+      <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-3">
         <SectionCard
           className="lg:col-span-2"
           title="Coming up in the next 7 days"
@@ -757,7 +757,7 @@ function StaffDashboard({ data, role }: { data: StaffBlock; role: "LECTURER" | "
         </SectionCard>
       </div>
 
-      <div className="mt-5 grid gap-5 lg:grid-cols-2">
+      <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2">
         <SectionCard
           title="Timetable clashes to review"
           description="Overlapping published sessions in your scope, with shared students or the same lecturer."
@@ -850,7 +850,7 @@ function AdminDashboard({ data }: { data: AdminBlock }) {
   const c = data.counts;
   return (
     <>
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           label="Published sessions"
           value={c.publishedSessions}
@@ -881,7 +881,7 @@ function AdminDashboard({ data }: { data: AdminBlock }) {
         />
       </div>
 
-      <div className="mt-5 grid gap-5 lg:grid-cols-3">
+      <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-3">
         <SectionCard
           className="lg:col-span-2"
           title="Timetable clashes in the active term"
@@ -949,7 +949,7 @@ function AdminDashboard({ data }: { data: AdminBlock }) {
         </div>
       </div>
 
-      <div className="mt-5 grid gap-5 lg:grid-cols-3">
+      <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-3">
         <SectionCard
           title="Open conflict reports"
           description="Student-submitted clashes awaiting a decision."

@@ -843,5 +843,6 @@ export function Table({ children, className }: { children: ReactNode; className?
 }
 
 export const thClass =
-  "border-b border-slate-200/80 bg-slate-50/70 px-3.5 py-2.5 text-[11px] font-semibold tracking-wider whitespace-nowrap text-slate-500 uppercase first:rounded-tl-lg first:pl-4 last:rounded-tr-lg last:pr-4";
-export const tdClass = "border-b border-slate-100 px-3.5 py-2.5 align-middle text-slate-700 first:pl-4 last:pr-4";
+  "relative border-b border-slate-200/80 bg-slate-50/70 px-3.5 py-2.5 text-[11px] font-semibold tracking-wider whitespace-nowrap text-slate-500 uppercase first:rounded-tl-lg first:pl-4 last:rounded-tr-lg last:pr-4";
+export const tdClass =
+  "relative border-b border-slate-100 px-3.5 py-3 align-middle text-slate-700 first:pl-4 last:pr-4";

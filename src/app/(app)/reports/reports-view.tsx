@@ -284,7 +284,7 @@ export function ReportsView({
                       </span>
                     </div>
 
-                    <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+                    <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                       <ActivityMini label="Session A" activity={r.activities.low} />
                       <ActivityMini label="Session B" activity={r.activities.high} />
                     </div>

@@ -216,7 +216,7 @@ export function SeriesFormDialog({
       >
         {formError ? <Alert tone="danger">{formError}</Alert> : null}
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field label="Session type" htmlFor="ser-type" error={errors.type} required>
             <Select id="ser-type" value={type} onChange={(e) => setType(e.target.value)}>
               {SESSION_TYPES.map((t) => (
@@ -242,7 +242,7 @@ export function SeriesFormDialog({
           <p className="mb-2.5 text-xs font-semibold tracking-wide text-slate-500 uppercase">
             Weekly pattern (Asia/Colombo time)
           </p>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <Field label="Starts at" htmlFor="ser-time" error={errors.startTime} required>
               <Input
                 id="ser-time"
@@ -308,7 +308,7 @@ export function SeriesFormDialog({
             </Field>
           </div>
 
-          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Field label="First day" htmlFor="ser-start" error={errors.startDate} required>
               <Input
                 id="ser-start"
@@ -342,7 +342,7 @@ export function SeriesFormDialog({
           </p>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field
             label="Conducting lecturer"
             htmlFor="ser-lecturer"

@@ -352,7 +352,7 @@ export function SettingsView() {
             description="For every student, UniSync adds up the estimated effort of published deadlines and counts how many fall in the window from any given day. When publishing or moving a deadline would reach a threshold, the lecturer sees a plain-language warning and must either pick a clearer date or give an override reason."
             bodyClassName="space-y-4 p-4 sm:p-5"
           >
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
               <Field
                 label="Look-ahead window (days)"
                 htmlFor="set-window"
@@ -452,7 +452,7 @@ export function SettingsView() {
               </Field>
             </div>
 
-            <div className="grid gap-4 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 sm:grid-cols-2">
               <Field
                 label="Default effort: Assignments (hours)"
                 htmlFor="set-def-assign"
@@ -503,7 +503,7 @@ export function SettingsView() {
             description="When a session clashes or workload is too high, UniSync proposes the clearest nearby slots. These settings control the search: how many days ahead it looks, and which times of day and weekdays are acceptable."
             bodyClassName="space-y-4 p-4 sm:p-5"
           >
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <Field
                 label="Search range (days)"
                 htmlFor="set-range"

@@ -413,7 +413,7 @@ export function OfferingWorkspace({
         <div className="space-y-4">
           <Skeleton className="h-9 w-72" />
           <Skeleton className="h-5 w-96 max-w-full" />
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {Array.from({ length: 4 }).map((_, i) => (
               <Skeleton key={i} className="h-20 rounded-2xl" />
             ))}
@@ -561,7 +561,7 @@ export function OfferingWorkspace({
         </Alert>
       ) : null}
 
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
         <div className="space-y-5 lg:col-span-2">
           <SectionCard
             title="Activities"

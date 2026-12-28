@@ -126,7 +126,7 @@ export function OverridesView({ role, basePath }: { role: Role; basePath: string
 
       {!data && res.loading ? (
         <div className="space-y-4">
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             {Array.from({ length: 3 }).map((_, i) => (
               <Skeleton key={i} className="h-24 rounded-2xl" />
             ))}
@@ -172,7 +172,7 @@ export function OverridesView({ role, basePath }: { role: Role; basePath: string
                 </Alert>
               ) : null}
 
-              <div className="mb-5 grid gap-3 sm:grid-cols-3">
+              <div className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <StatCard
                   label={filtersActive ? "Matching overrides" : "Overrides"}
                   value={summary?.total ?? 0}
@@ -209,7 +209,7 @@ export function OverridesView({ role, basePath }: { role: Role; basePath: string
                     }}
                     className="sm:max-w-md"
                   />
-                  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:items-end">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:items-end">
                     <Field label="Term" htmlFor="ov-term">
                       <Select
                         id="ov-term"
@@ -322,7 +322,7 @@ function OverrideCard({ o, workspaceBase }: { o: OverrideItem; workspaceBase: st
         <p className="text-xs text-slate-400">{formatColomboDateTime(o.createdAt)}</p>
       </div>
 
-      <div className="mt-3 grid gap-2 lg:grid-cols-[1fr_auto_1fr] lg:items-stretch">
+      <div className="mt-3 grid grid-cols-1 gap-2 lg:grid-cols-[1fr_auto_1fr] lg:items-stretch">
         <ActivitySide label="Activity" a={a} workspaceBase={workspaceBase} />
         <div className="flex items-center justify-center text-slate-400">
           {isConflict ? (

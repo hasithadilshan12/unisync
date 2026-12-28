@@ -346,7 +346,7 @@ export function ActivityFormDialog({
       >
         {formError ? <Alert tone="danger">{formError}</Alert> : null}
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field
             label="Activity type"
             htmlFor="act-type"
@@ -403,7 +403,7 @@ export function ActivityFormDialog({
             <p className="mb-2.5 text-xs font-semibold tracking-wide text-slate-500 uppercase">
               When (Asia/Colombo time)
             </p>
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <Field label="Date" htmlFor="act-date" error={errors.date} required>
                 <Input
                   id="act-date"
@@ -451,7 +451,7 @@ export function ActivityFormDialog({
                 />
               </Field>
             </div>
-            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Field label="Location" htmlFor="act-location" error={errors.location} hint="Optional — room, lab or venue.">
                 <Input
                   id="act-location"
@@ -541,7 +541,7 @@ export function ActivityFormDialog({
             <p className="mb-2.5 text-xs font-semibold tracking-wide text-slate-500 uppercase">
               Deadline (Asia/Colombo time)
             </p>
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <Field label="Due date" htmlFor="act-due-date" error={errors.dueDate} required>
                 <Input
                   id="act-due-date"

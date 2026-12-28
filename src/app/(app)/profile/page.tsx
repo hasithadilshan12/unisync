@@ -61,7 +61,7 @@ export default function ProfilePage() {
     return (
       <div className="space-y-4">
         <Skeleton className="h-9 w-48" />
-        <div className="grid gap-5 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
           <Skeleton className="h-72 rounded-2xl lg:col-span-2" />
           <Skeleton className="h-56 rounded-2xl" />
         </div>
@@ -130,7 +130,7 @@ export default function ProfilePage() {
         }
       />
 
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
         <SectionCard
           className="lg:col-span-2"
           title="Personal details"
@@ -146,7 +146,7 @@ export default function ProfilePage() {
           >
             {formError ? <Alert tone="danger">{formError}</Alert> : null}
 
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field label="Full name" htmlFor="profile-name" error={nameError} required>
                 <Input
                   id="profile-name"

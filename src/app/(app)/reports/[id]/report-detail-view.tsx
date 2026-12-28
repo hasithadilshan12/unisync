@@ -126,7 +126,7 @@ export function ReportDetailView({ reportId, role }: { reportId: string; role: R
     return (
       <div className="space-y-4">
         <Skeleton className="h-8 w-48" />
-        <div className="grid gap-5 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
           <Skeleton className="h-72 rounded-2xl lg:col-span-2" />
           <Skeleton className="h-72 rounded-2xl" />
         </div>
@@ -237,7 +237,7 @@ export function ReportDetailView({ reportId, role }: { reportId: string; role: R
         </Alert>
       ) : null}
 
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
         <div className="space-y-5 lg:col-span-2">
           {/* Sessions */}
           <div>
@@ -258,7 +258,7 @@ export function ReportDetailView({ reportId, role }: { reportId: string; role: R
                 </p>
               </div>
             )}
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {low ? (
                 <SessionCard
                   label="Session A"

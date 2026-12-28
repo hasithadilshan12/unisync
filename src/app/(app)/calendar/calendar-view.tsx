@@ -215,7 +215,7 @@ export function CalendarView({
               ) : null}
 
               <Card className={`mb-4 p-3.5 ${showFilters ? "block" : "hidden md:block"}`}>
-                <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+                <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
                   <Field label="Search" htmlFor="cal-search">
                     <SearchInput
                       value={searchInput}
@@ -466,7 +466,7 @@ function EventDrawer({
             </Alert>
           ) : null}
 
-          <dl className="grid gap-3 sm:grid-cols-2">
+          <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="rounded-xl border border-slate-100 bg-slate-50/60 p-3">
               <dt className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
                 <Clock className="size-3.5" aria-hidden /> {isDeadline ? "Due" : "When"}

@@ -184,7 +184,7 @@ export function UsersView() {
       />
 
       <Card className="mb-4 p-3.5">
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
           <Field label="Search" htmlFor="users-search" className="lg:col-span-4">
             <SearchInput
               value={searchInput}

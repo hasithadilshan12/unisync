@@ -214,7 +214,7 @@ function ResultsHeader({
 
 function ColumnsList({ columns }: { columns: { name: string; detail: string; required?: boolean }[] }) {
   return (
-    <dl className="grid gap-x-4 gap-y-1.5 text-xs sm:grid-cols-2">
+    <dl className="grid grid-cols-1 gap-x-4 gap-y-1.5 text-xs sm:grid-cols-2">
       {columns.map((c) => (
         <div key={c.name} className="flex items-start gap-2">
           <dt className="shrink-0">
@@ -322,7 +322,7 @@ function StudentsImportCard() {
       description="Creates student accounts from a CSV. Each new student gets the same one-time batch temporary password for this upload and must change it at first sign-in."
       bodyClassName="p-4 sm:p-5"
     >
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <div className="space-y-4">
           <div>
             <h3 className="mb-2 text-xs font-semibold tracking-wide text-slate-500 uppercase">Expected columns</h3>
@@ -555,7 +555,7 @@ function EnrolmentsImportCard() {
       description="Enrols existing students into an offering (a course section in a term). Only enrolled students are considered when checking clashes, workload and notifications."
       bodyClassName="p-4 sm:p-5"
     >
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <div className="space-y-4">
           <div>
             <h3 className="mb-2 text-xs font-semibold tracking-wide text-slate-500 uppercase">Expected columns</h3>

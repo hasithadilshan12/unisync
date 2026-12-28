@@ -167,7 +167,7 @@ export function StaffWorkload({ role }: { role: Exclude<Role, "STUDENT"> }) {
     return (
       <div className="space-y-4">
         <Skeleton className="h-9 w-64" />
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
           {Array.from({ length: 5 }).map((_, i) => (
             <Skeleton key={i} className="h-24 rounded-2xl" />
           ))}
@@ -225,7 +225,7 @@ export function StaffWorkload({ role }: { role: Exclude<Role, "STUDENT"> }) {
 
           {/* Filters */}
           <Card className="p-4">
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:items-end">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:items-end">
               <Field label="Programme" htmlFor="wl-programme">
                 <Select
                   id="wl-programme"
@@ -295,7 +295,7 @@ export function StaffWorkload({ role }: { role: Exclude<Role, "STUDENT"> }) {
             />
           ) : (
             <>
-              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
                 <StatCard label="Offerings" value={data.summary.offerings} icon={LayoutGrid} tone="indigo" />
                 <StatCard
                   label="Students in scope"
@@ -577,7 +577,7 @@ export function StaffWorkload({ role }: { role: Exclude<Role, "STUDENT"> }) {
                     description="No upcoming published deadline is currently pushing students above the medium threshold in your scope."
                   />
                 ) : (
-                  <ul className="grid gap-3 lg:grid-cols-2">
+                  <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2">
                     {hots.map((h) => (
                       <li
                         key={h.activityId}

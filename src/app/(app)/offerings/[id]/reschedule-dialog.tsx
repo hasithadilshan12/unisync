@@ -361,7 +361,7 @@ export function RescheduleDialog({
           </div>
 
           {isDeadline ? (
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field label="New due date" htmlFor="res-due-date" error={errors.dueDate} required>
                 <Input
                   id="res-due-date"
@@ -383,7 +383,7 @@ export function RescheduleDialog({
             </div>
           ) : (
             <>
-              <div className="grid gap-4 sm:grid-cols-3">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <Field label="New date" htmlFor="res-date" error={errors.date} required>
                   <Input
                     id="res-date"
@@ -428,7 +428,7 @@ export function RescheduleDialog({
                   />
                 </Field>
               </div>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Field label="Location" htmlFor="res-location" error={errors.location}>
                   <Input
                     id="res-location"

@@ -177,7 +177,7 @@ export function CoordinatorsView() {
       ) : null}
 
       {!programmesRes.data && programmesRes.loading ? (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {Array.from({ length: 3 }).map((_, i) => (
             <Skeleton key={i} className="h-64 rounded-2xl" />
           ))}
@@ -199,7 +199,7 @@ export function CoordinatorsView() {
             }
           />
         ) : (
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
             {programmes.map((p) => {
               const rows = rowsByProgramme[p.id] ?? p.coordinators.map((c) => ({ ...c, assignedAt: "" }));
               return (

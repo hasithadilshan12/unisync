@@ -137,7 +137,7 @@ export function CoursesView() {
       ) : null}
 
       <Card className="mb-4 p-3.5">
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:items-end">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:items-end">
           <Field label="Search" htmlFor="course-search" className="lg:col-span-2">
             <SearchInput
               value={searchInput}
@@ -463,7 +463,7 @@ function CourseFormDialog({
             ))}
           </Select>
         </Field>
-        <div className="grid gap-4 sm:grid-cols-[1fr_2fr]">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-[1fr_2fr]">
           <Field label="Course code" htmlFor="course-code" error={errors.code ?? undefined} required>
             <Input
               id="course-code"

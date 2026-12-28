@@ -112,7 +112,7 @@ export function ProgrammesView() {
       {res.error && !data ? <ErrorState message={res.error.message} onRetry={res.reload} /> : null}
 
       {!data && res.loading ? (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {Array.from({ length: 3 }).map((_, i) => (
             <Skeleton key={i} className="h-56 rounded-2xl" />
           ))}
@@ -145,7 +145,7 @@ export function ProgrammesView() {
             />
           ) : (
             <div
-              className={res.loading ? "grid gap-4 opacity-60 transition-opacity md:grid-cols-2 xl:grid-cols-3" : "grid gap-4 transition-opacity md:grid-cols-2 xl:grid-cols-3"}
+              className={res.loading ? "grid grid-cols-1 gap-4 opacity-60 transition-opacity md:grid-cols-2 xl:grid-cols-3" : "grid grid-cols-1 gap-4 transition-opacity md:grid-cols-2 xl:grid-cols-3"}
               aria-busy={res.loading}
             >
               {programmes.map((p) => (

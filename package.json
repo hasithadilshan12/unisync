@@ -14,6 +14,7 @@
     "db:seed": "tsx src/db/seed.ts",
     "db:studio": "drizzle-kit studio",
     "cron:reminders": "tsx src/scripts/cron-reminders.ts",
+    "audit:ui": "node scripts/ui-audit.mjs",
     "test": "vitest run"
   },
   "dependencies": {
@@ -42,6 +43,7 @@
     "drizzle-kit": "^0.31.11",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "playwright-core": "^1.66.1",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.16",
     "typescript": "^5",
