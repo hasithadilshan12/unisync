@@ -6,6 +6,8 @@ UniSync is a centralized, web-based academic scheduling platform for a universit
 
 This repository implements the MVP defined in [`docs/SRS.md`](docs/SRS.md) using free/open-source technology only.
 
+**Live demo:** <https://unisync-neon.vercel.app> — hosted free on Vercel Hobby + Neon Free (Singapore region), loaded with the demo dataset below.
+
 ---
 
 ## 1. What is included
@@ -221,11 +223,12 @@ vercel.json                Daily cron schedule for deadline reminders
      (Use PowerShell `$env:DATABASE_URL="..."` syntax on Windows; do not commit the URL.)
 2. **Push the repository to GitHub.**
 3. **Vercel Hobby:** *Add New Project* → import the repo. Framework preset: Next.js. Build command: `npm run build` (default). No change to install command.
-4. **Environment variables in Vercel:**
+4. **Region:** `vercel.json` pins functions to `sin1` (Singapore) and the demo database lives in Neon's `aws-ap-southeast-1`. Keep both in the same region — otherwise every database round-trip crosses an ocean and pages take several seconds to load. If you create your Neon project elsewhere, change `regions` in `vercel.json` to match.
+5. **Environment variables in Vercel:**
    - `DATABASE_URL` — the Neon pooled URL
    - `CRON_SECRET` — a long random string (for example `openssl rand -hex 32` or a password-generator output)
-5. **Deploy.** `vercel.json` registers a Vercel Cron job that calls `GET /api/cron/reminders` daily at `02:30 UTC` (08:00 Asia/Colombo). On Hobby, Vercel automatically sends `Authorization: Bearer <CRON_SECRET>` when a `CRON_SECRET` environment variable exists. Only one cron per day is scheduled, which fits Hobby limits.
-6. **Verify:** open the app, sign in as admin (after seeding), and check `/api/v1/health` — it runs a real database query and returns `200 {"status":"ok","db":"up"}` (or `503` if the database is unreachable). Trigger the reminder job manually if needed:
+6. **Deploy.** `vercel.json` registers a Vercel Cron job that calls `GET /api/cron/reminders` daily at `02:30 UTC` (08:00 Asia/Colombo). On Hobby, Vercel automatically sends `Authorization: Bearer <CRON_SECRET>` when a `CRON_SECRET` environment variable exists. Only one cron per day is scheduled, which fits Hobby limits.
+7. **Verify:** open the app, sign in as admin (after seeding), and check `/api/v1/health` — it runs a real database query and returns `200 {"status":"ok","db":"up"}` (or `503` if the database is unreachable). Trigger the reminder job manually if needed:
    ```bash
    curl -H "Authorization: Bearer <CRON_SECRET>" https://<your-app>.vercel.app/api/cron/reminders
    ```
